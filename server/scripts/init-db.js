@@ -1,0 +1,126 @@
+/**
+ * 一键初始化数据库
+ *   npm run init-db -- --reset   重建全部表（会丢数据，仅开发环境用）
+ *   npm run init-db              只补字典、管理员与演示学生账号
+ *
+ * 依次执行 schema.sql / seed.sql / admin_account.sql，再用 bcrypt 生成演示学生。
+ */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import mysql from 'mysql2/promise';
+import bcrypt from 'bcryptjs';
+import { config } from '../src/config/index.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '../..');
+const RESET = process.argv.includes('--reset');
+
+const DEMO_STUDENTS = [
+  {
+    studentNo: '20261201001',
+    realName: '张三',
+    college: '信息学院',
+    className: '软件一班',
+    building: '东区 6 号楼',
+    password: 'student@123'
+  }
+];
+
+/** 注册演示用的名单（学生账号本身不预建，便于验证注册闸门） */
+const DEMO_ROSTER = [
+  ...DEMO_STUDENTS,
+  { studentNo: '20261201002', realName: '李四', college: '信息学院', className: '软件一班' },
+  { studentNo: '20261201003', realName: '王五', college: '机电学院', className: '机电二班' }
+];
+
+async function runSqlFile(conn, file) {
+  const sql = await fs.readFile(path.join(ROOT, file), 'utf8');
+  await conn.query(sql);
+  console.log(`  ✓ ${file}`);
+}
+
+async function main() {
+  console.log(`连接 MySQL ${config.db.host}:${config.db.port} …`);
+  const conn = await mysql.createConnection({
+    host: config.db.host,
+    port: config.db.port,
+    user: config.db.user,
+    password: config.db.password,
+    multipleStatements: true,
+    charset: 'utf8mb4'
+  });
+
+  try {
+    if (RESET) {
+      console.log('重建表结构（--reset）');
+      await runSqlFile(conn, 'schema.sql');
+      await runSqlFile(conn, 'seed.sql');
+    } else {
+      console.log('未加 --reset：只补数据，不改表结构');
+      await conn.query(
+        'CREATE DATABASE IF NOT EXISTS `loulqing` DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_unicode_ci'
+      );
+      await conn.query('USE `loulqing`');
+      await runSqlFile(conn, 'seed.sql');
+    }
+
+    await runSqlFile(conn, 'admin_account.sql');
+
+    console.log('写入演示名单与演示学生');
+    for (const row of DEMO_ROSTER) {
+      await conn.query(
+        `INSERT IGNORE INTO student_roster
+           (student_no, real_name, college, class_name, enrollment_year, batch_no)
+         VALUES (?, ?, ?, ?, ?, 'demo')`,
+        [
+          row.studentNo,
+          row.realName,
+          row.college,
+          row.className,
+          Number(row.studentNo.slice(0, 4))
+        ]
+      );
+    }
+
+    for (const student of DEMO_STUDENTS) {
+      const hash = await bcrypt.hash(student.password, 10);
+      await conn.query(
+        `INSERT INTO user
+           (student_no, password_hash, must_change_password, real_name, college, class_name,
+            enrollment_year, building, nickname, role, status, credit_score)
+         VALUES (?, ?, 0, ?, ?, ?, ?, ?, ?, 'student', 'active', 100)
+         ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash)`,
+        [
+          student.studentNo,
+          hash,
+          student.realName,
+          student.college,
+          student.className,
+          Number(student.studentNo.slice(0, 4)),
+          student.building,
+          student.realName
+        ]
+      );
+    }
+
+    const [users] = await conn.query(
+      'SELECT student_no, real_name, role, status, must_change_password FROM user ORDER BY id'
+    );
+    console.log('\n当前账号：');
+    for (const u of users) {
+      console.log(
+        `  ${u.student_no}  ${u.real_name}  ${u.role}  ${u.status}  must_change_password=${u.must_change_password}`
+      );
+    }
+    console.log('\n管理员 20261201041 / admin@12345（首次登录强制改密）');
+    console.log('演示学生 20261201001 / student@123');
+  } finally {
+    await conn.end();
+  }
+}
+
+main().catch((error) => {
+  console.error('初始化失败：', error.message);
+  process.exit(1);
+});
