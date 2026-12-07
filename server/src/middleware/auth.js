@@ -47,3 +47,22 @@ export function requireRole(...roles) {
     next();
   };
 }
+
+/**
+ * 可选登录：有合法 token 就挂上 req.user，没有或失效则按游客继续。
+ * 用于首页列表（同楼栋排序加成只在登录后有值，文档 5.4）。
+ */
+export async function optionalAuth(req, res, next) {
+  const header = req.get('authorization') || '';
+  if (!header.toLowerCase().startsWith('bearer ')) return next();
+  try {
+    const payload = verifyAccessToken(header.slice(7).trim());
+    if (payload?.uid) {
+      const user = await getUserById(payload.uid);
+      if (user && user.status === 'active') req.user = user;
+    }
+  } catch {
+    // 游客身份继续，不阻断请求
+  }
+  next();
+}

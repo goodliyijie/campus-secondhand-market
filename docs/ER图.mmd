@@ -1,0 +1,141 @@
+%% 「楼里清」实体关系图（Mermaid 源码）
+%% 用法：粘贴到 Typora / VS Code(Mermaid 插件) / mermaid.live 即可渲染
+%% 只画主键与外键，完整字段见 docs/数据库设计说明.md
+
+erDiagram
+    user ||--o{ item : "seller_id"
+    user ||--o{ trade_order : "buyer_id / seller_id"
+    user ||--o{ review : "from_user_id"
+    user ||--o{ favorite : "user_id"
+    user ||--o{ user_session : "user_id"
+    user ||--o{ credit_log : "user_id"
+    user ||--o{ audit_log : "admin_id"
+    user ||--o{ message : "user_id"
+    user ||--o{ report : "reporter_id"
+    user ||--o{ student_roster : "imported_by"
+
+    category ||--o{ item : "category_id"
+    category ||--o{ category : "parent_id"
+
+    location ||--o{ item : "storage_location_id"
+    location ||--o{ trade_order : "location_id"
+
+    item ||--o{ item_tag : "item_id"
+    item ||--o{ favorite : "item_id"
+    item ||--o{ trade_order : "item_id"
+
+    tag ||--o{ item_tag : "tag_id"
+    tag ||--o{ review_tag : "tag_id"
+
+    trade_order ||--|| review : "order_id"
+    review ||--o{ review_tag : "review_id"
+
+    report ||--o{ report : "parent_id (申诉)"
+
+    user {
+        bigint id PK
+        varchar student_no UK
+        varchar real_name
+        varchar building
+        enum role
+        enum status
+        smallint credit_score
+        decimal rating_bayes
+        datetime last_active_at
+    }
+    student_roster {
+        bigint id PK
+        varchar student_no UK
+        varchar real_name
+        varchar batch_no
+    }
+    user_session {
+        bigint id PK
+        bigint user_id FK
+        datetime expires_at
+    }
+    category {
+        int id PK
+        int parent_id FK
+        varchar name
+        tinyint is_system
+    }
+    tag {
+        int id PK
+        varchar name
+        enum scope
+        enum status
+    }
+    location {
+        int id PK
+        varchar name
+        enum type
+        varchar open_hours
+    }
+    item {
+        bigint id PK
+        bigint seller_id FK
+        int category_id FK
+        varchar title
+        decimal price
+        set delivery_mode
+        tinyint is_bulky
+        enum status
+        int storage_location_id FK
+    }
+    item_tag {
+        bigint item_id PK,FK
+        int tag_id PK,FK
+    }
+    favorite {
+        bigint user_id PK,FK
+        bigint item_id PK,FK
+    }
+    trade_order {
+        bigint id PK
+        varchar order_no UK
+        bigint item_id FK
+        bigint buyer_id FK
+        bigint seller_id FK
+        int location_id FK
+        enum status
+        datetime pay_deadline
+        datetime pickup_deadline
+    }
+    review {
+        bigint id PK
+        bigint order_id UK,FK
+        bigint from_user_id FK
+        bigint to_user_id FK
+        tinyint rating
+        tinyint hidden
+    }
+    review_tag {
+        bigint review_id PK,FK
+        int tag_id PK,FK
+    }
+    report {
+        bigint id PK
+        enum target_type
+        bigint target_id
+        bigint reporter_id FK
+        enum status
+        bigint parent_id FK
+    }
+    credit_log {
+        bigint user_id FK
+        smallint delta
+        enum reason
+        smallint balance
+    }
+    audit_log {
+        bigint admin_id FK
+        enum target_type
+        varchar action
+        varchar ip
+    }
+    message {
+        bigint user_id FK
+        enum type
+        tinyint is_read
+    }

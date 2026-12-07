@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「楼里清」低保真原型 v2 · 第 12 周冻结</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#2b2b2b; --line:#c9c9c9; --line2:#e2e2e2; --bg:#eef0f2; --card:#fff;
+    --mute:#8a8a8a; --fill:#f4f5f6; --accent:#3f6ea8; --warn:#b4472f;
+  }
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.6}
+  .app{display:flex;min-height:100vh}
+
+  /* 左侧导航 */
+  .nav{width:216px;flex:0 0 216px;background:#1f2329;color:#cfd3d8;padding:16px 0;position:sticky;top:0;height:100vh;overflow:auto}
+  .nav h1{font-size:14px;color:#fff;padding:0 16px 4px;letter-spacing:.5px}
+  .nav .sub{font-size:11px;color:#7d848d;padding:0 16px 14px;border-bottom:1px solid #2c3138;margin-bottom:10px}
+  .nav .grp{font-size:11px;color:#6b727b;padding:12px 16px 4px;letter-spacing:1px}
+  .nav a{display:block;padding:7px 16px;font-size:12.5px;color:#c3c8cf;cursor:pointer;border-left:3px solid transparent;text-decoration:none}
+  .nav a:hover{background:#272c33;color:#fff}
+  .nav a.on{background:#272c33;color:#fff;border-left-color:#5b8fd0}
+  .nav .no{display:inline-block;width:22px;color:#6b727b}
+
+  /* 舞台 */
+  .stage{flex:1;padding:22px 26px 60px;min-width:0}
+  .screen{display:none}
+  .screen.on{display:block}
+  .head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+  .head h2{font-size:16px}
+  .route{font-family:Consolas,monospace;font-size:11.5px;background:#dfe3e8;color:#4a525c;padding:2px 7px;border-radius:3px}
+  .mods{display:flex;gap:5px;flex-wrap:wrap}
+  .mod{font-size:11px;background:#e5eaf1;color:#456;border:1px solid #cdd6e2;border-radius:10px;padding:1px 8px}
+  .hint{font-size:12px;color:var(--mute);margin-bottom:14px}
+
+  /* 设备框 */
+  .frame{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px;max-width:1080px}
+
+  /* 通用块 */
+  .bar{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--fill);border-radius:3px;padding:8px 10px;margin-bottom:10px}
+  .bar b{font-weight:600}
+  .logo{font-weight:700;letter-spacing:1px;color:#333;padding:0 6px}
+  .search{flex:1;border:1px solid var(--line);background:#fff;color:var(--mute);border-radius:3px;padding:6px 10px;font-size:12px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:3px;padding:5px 12px;font-size:12px;cursor:pointer;color:#333;white-space:nowrap}
+  .btn:hover{border-color:#9aa3ad}
+  .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.pri:hover{background:#35608f}
+  .btn.danger{color:var(--warn);border-color:#e0b9ae}
+  .btn[disabled]{color:#b3b3b3;border-color:var(--line2);background:#f7f7f7;cursor:not-allowed}
+  .btn.sm{padding:3px 9px;font-size:11.5px}
+  .ph{background:repeating-linear-gradient(45deg,#f7f7f7,#f7f7f7 6px,#f1f1f1 6px,#f1f1f1 12px);border:1px dashed var(--line);border-radius:3px;color:#a5a5a5;display:flex;align-items:center;justify-content:center;font-size:11.5px}
+  .row{display:flex;gap:12px}
+  .col{display:flex;flex-direction:column;gap:10px}
+  .grow{flex:1}
+  .hr{height:1px;background:var(--line2);margin:12px 0}
+  .muted{color:var(--mute);font-size:11.5px}
+  .sec{margin:14px 0 8px;font-size:13px;font-weight:600;padding-left:8px;border-left:3px solid #b9c4d2}
+
+  /* 标签/角标 */
+  .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 7px;color:#666;background:#fff;margin-right:4px}
+  .tag.on{background:#eef3fa;border-color:#b7cbe6;color:#3f6ea8}
+  .badge{display:inline-block;font-size:10.5px;border-radius:2px;padding:0 5px;border:1px solid #bbb;color:#666;background:#fafafa;margin-left:4px}
+  .badge.big{border-color:#d9b9a8;color:#a4573a;background:#fdf5f1}
+  .badge.pick{border-color:#a8c3b9;color:#3f6b5c;background:#f2f8f5}
+  .badge.meet{border-color:#b7bcda;color:#4a517f;background:#f4f5fc}
+  .badge.mute{border-color:#d6d6d6;color:#999;background:#f6f6f6}
+  .badge.warn{border-color:#e2c4a5;color:#94642c;background:#fdf8f0}
+  .badge.ok{border-color:#b3cdb6;color:#3f6b46;background:#f3f9f4}
+
+  /* 卡片网格 */
+  .cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .cats .c{border:1px solid var(--line);background:#fff;border-radius:14px;padding:2px 11px;font-size:12px;color:#555;cursor:pointer}
+  .cats .c.on{background:#333;color:#fff;border-color:#333}
+  .cats .c.hot{border-color:#d8b48a;color:#9a6a2f;background:#fdf8f1}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border:1px solid var(--line2);background:#fafbfb;border-radius:3px;padding:7px 10px;margin-bottom:12px}
+  .sel{border:1px solid var(--line);border-radius:3px;background:#fff;padding:3px 8px;font-size:12px;color:#444}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .card{border:1px solid var(--line);border-radius:3px;padding:8px;background:#fff}
+  .card .thumb{height:92px}
+  .card .t{font-size:12.5px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .p{color:var(--warn);font-weight:700;font-size:13px;margin-top:2px}
+  .card .m{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+  .card.dim{opacity:.55}
+  .pager{display:flex;gap:6px;justify-content:center;margin-top:14px}
+  .pager span{border:1px solid var(--line);border-radius:3px;padding:2px 9px;background:#fff;font-size:12px;color:#555}
+
+  /* 表格 */
+  .table{border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .tr{display:flex;border-bottom:1px solid var(--line2);align-items:center}
+  .tr:last-child{border-bottom:none}
+  .tr.th{background:#f6f7f8;font-weight:600;font-size:12px}
+  .td{padding:7px 9px;font-size:12px;border-right:1px solid var(--line2);min-width:0}
+  .td:last-child{border-right:none}
+  .c1{width:34px;text-align:center}.c2{width:56px}.c3{flex:1}.c4{width:96px}.c5{width:88px}.c6{width:92px}.c7{width:132px}
+
+  /* 表单 */
+  .form{max-width:620px}
+  .fld{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+  .lb{width:86px;flex:0 0 86px;text-align:right;padding-top:5px;color:#555;font-size:12px}
+  .lb i{color:var(--warn);font-style:normal;margin-right:2px}
+  .inp{flex:1;border:1px solid var(--line);border-radius:3px;padding:5px 9px;font-size:12px;background:#fff;color:#333;min-height:28px;display:flex;align-items:center}
+  .inp.ph2{color:#b00;background:#fff8f7;border-color:#e0b0a4}
+  .tip{font-size:11px;color:var(--mute);margin-top:3px}
+  .tip.bad{color:var(--warn)}
+  .imgs{display:flex;gap:8px;flex-wrap:wrap}
+  .imgs .u{width:78px;height:78px}
+  .chk{display:inline-flex;align-items:center;gap:5px;margin-right:14px;font-size:12px;color:#444}
+
+  /* 个人中心 */
+  .pc{display:flex;gap:14px}
+  .menu{width:132px;flex:0 0 132px;border-right:1px solid var(--line2);padding-right:10px}
+  .menu a{display:block;padding:6px 8px;font-size:12.5px;color:#555;border-radius:3px;cursor:pointer}
+  .menu a.on{background:#eef2f7;color:#2f5580;font-weight:600}
+  .notice{border:1px solid #e6cfae;background:#fdf8ef;color:#8a6428;border-radius:3px;padding:7px 10px;font-size:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .kpi{border:1px solid var(--line2);border-radius:3px;padding:10px;background:#fbfbfb}
+  .kpi .n{font-size:20px;font-weight:700;color:#333}
+  .kpi .l{font-size:11.5px;color:var(--mute)}
+
+  /* 订单 */
+  .steps{display:flex;align-items:center;gap:0;margin:6px 0 16px}
+  .step{flex:1;text-align:center;font-size:11.5px;color:#aaa;position:relative}
+  .step:before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#dcdcdc;border:1px solid #c4c4c4}
+  .step.done{color:#3f6b46}
+  .step.done:before{background:#7fa98a;border-color:#679176}
+  .step.now{color:#2f5580;font-weight:600}
+  .step.now:before{background:#fff;border:2px solid #3f6ea8}
+  .codebox{border:1px dashed #b9c4d2;background:#f7f9fc;border-radius:3px;padding:14px;text-align:center;margin:10px 0}
+  .codebox .code{font-family:Consolas,monospace;font-size:30px;letter-spacing:8px;color:#2f5580;font-weight:700}
+  .codebox .lb2{font-size:11.5px;color:var(--mute)}
+
+  /* 抽屉/弹窗 */
+  .mask{position:fixed;inset:0;background:rgba(20,24,28,.35);display:none;align-items:center;justify-content:center;z-index:50}
+  .mask.on{display:flex}
+  .dlg{background:#fff;border:1px solid var(--line);border-radius:4px;width:520px;max-width:92vw;padding:16px;box-shadow:0 8px 28px rgba(0,0,0,.14)}
+  .dlg h3{font-size:14px;margin-bottom:4px}
+  .dlg .dsub{font-size:11.5px;color:var(--mute);margin-bottom:12px}
+  .dlg .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+
+  /* 标注 */
+  .states{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;max-width:1080px}
+  .st{border:1px solid #d8dde3;border-left:3px solid #9fb0c4;background:#fbfcfd;border-radius:2px;padding:8px 10px;font-size:11.5px;color:#4c5560}
+  .st b{display:block;font-size:11px;color:#3f6ea8;letter-spacing:.5px;margin-bottom:2px}
+  .st.e{border-left-color:#c98a76}
+  .st.e b{color:#a4573a}
+  .st.l{border-left-color:#9aa89b}
+  .st.l b{color:#4c6b52}
+  .flow{max-width:1080px;margin-top:10px;border:1px solid var(--line2);background:#fff;border-radius:2px;padding:8px 12px;font-size:12px;color:#465}
+  .flow b{color:#2f5580}
+
+  /* 看板 */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+  .chart{border:1px solid var(--line2);border-radius:3px;padding:10px;background:#fff}
+  .chart h4{font-size:12px;color:#444;margin-bottom:2px}
+  .chart .cs{font-size:11px;color:var(--mute);margin-bottom:8px}
+  .charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .charts .wide{grid-column:1 / -1}
+  .legend{display:flex;gap:14px;font-size:11px;color:#666;margin-top:6px}
+  .legend i{display:inline-block;width:10px;height:3px;background:#8ba3c0;margin-right:4px;vertical-align:middle}
+  .legend i.b{background:#c9b48e}
+
+  /* 文字型列表 */
+  .line{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line2);padding:6px 0;font-size:12px}
+  .line:last-child{border-bottom:none}
+  .flowtable td, .flowtable th{border:1px solid var(--line2);padding:6px 9px;font-size:12px;text-align:left}
+  .flowtable{border-collapse:collapse;width:100%;max-width:1080px;background:#fff}
+  .flowtable th{background:#f6f7f8}
+  .note{max-width:1080px;border:1px solid var(--line2);background:#fff;border-radius:3px;padding:12px 14px;font-size:12.5px;color:#444}
+  .note li{margin-left:18px}
+  .kv{display:grid;grid-template-columns:80px 1fr;gap:4px 10px;font-size:12px}
+  .kv .k{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="nav">
+    <h1>「楼里清」原型 v2</h1>
+    <div class="sub">低保真 · 13 屏 · 第 12 周冻结</div>
+    <div class="grp">认证</div>
+    <a data-go="s1"><span class="no">01</span>登录</a>
+    <a data-go="s2"><span class="no">02</span>注册</a>
+    <div class="grp">学生端</div>
+    <a data-go="s3"><span class="no">03</span>首页 · 商品广场</a>
+    <a data-go="s4"><span class="no">04</span>商品详情 / 预约弹窗</a>
+    <a data-go="s5"><span class="no">05</span>发布商品 / 批量导入</a>
+    <a data-go="s6"><span class="no">06</span>收银台（15 分钟）</a>
+    <a data-go="s7"><span class="no">07</span>订单详情 / 交割码</a>
+    <a data-go="s8"><span class="no">08</span>个人中心</a>
+    <div class="grp">管理端</div>
+    <a data-go="s9"><span class="no">09</span>数据看板</a>
+    <a data-go="s10"><span class="no">10</span>商品审核</a>
+    <a data-go="s11"><span class="no">11</span>举报处置</a>
+    <a data-go="s12"><span class="no">12</span>用户管理</a>
+    <div class="grp">其它</div>
+    <a data-go="s13"><span class="no">13</span>异常页（403/404）</a>
+    <a data-go="vflow"><span class="no">14</span>跳转关系图</a>
+  </aside>
+
+  <main class="stage">
+
+  <!-- ============ 01 登录 ============ -->
+  <section class="screen on" id="s1">
+    <div class="head"><h2>01 登录</h2><span class="route">/login</span>
+      <span class="mods"><span class="mod">模块1 登录鉴权</span><span class="mod">JWT + 角色分流</span></span></div>
+    <div class="hint">学号是唯一身份。失败提示统一为“学号或密码错误”，不暴露账号是否存在。</div>
+    <div class="frame">
+      <div class="row" style="align-items:stretch">
+        <div class="ph grow" style="height:300px">左侧品牌区（楼里清 / 校园闲置清仓）</div>
+        <div class="col" style="width:340px">
+          <div class="lb" style="width:auto;text-align:left;font-size:15px;font-weight:700;color:#333">登录</div>
+          <div class="muted" style="margin-bottom:6px">使用学号登录</div>
+          <div class="inp">2023123456</div>
+          <div class="inp">••••••••</div>
+          <div class="inp ph2" style="font-size:11.5px">学号或密码错误，还可尝试 3 次</div>
+          <button class="btn pri" data-go="s3">登 录</button>
+          <div style="display:flex;justify-content:space-between">
+            <span class="muted" style="cursor:pointer">忘记密码？</span>
+            <span class="muted" style="cursor:pointer" data-go="s2">还没有账号？注册</span>
+          </div>
+          <div class="hr"></div>
+          <div class="muted">登录成功后按角色分流：<br>student → 首页；auditor → 举报队列；admin → 看板</div>
+        </div>
+      </div>
+    </div>
+    <div class="states">
+      <div class="st"><b>空态</b>未输入学号时按钮置灰；错误提示行不出现。</div>
+      <div class="st e"><b>错误态</b>①密码错误：上方红框，计数剩余次数 ②连续 5 次：按钮禁用 + “15 分钟后重试” ③账号禁用：整卡提示“账号已被禁用，请联系管理员”，不显示输入框。</div>
+      <div class="st l"><b>加载态</b>按钮文字变“登录中…”，输入框置灰，禁止重复提交。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>注册 → 02；登录成功 → 03（学生）／10（审核员）／09（管理员）；忘记密码 → 弹出“重置申请已提交”</div>
+  </section>
+
+  <!-- ============ 02 注册 ============ -->
+  <section class="screen" id="s2">
+    <div class="head"><h2>02 注册</h2><span class="route">/register</span>
+      <span class="mods"><span class="mod">模块1 注册</span><span class="mod">学号白名单</span></span></div>
+    <div class="hint">注册需与班级名单完全匹配（学号 + 真实姓名），防冒名。不收集手机号与邮箱。</div>
+    <div class="frame">
+      <div class="form" style="margin:0 auto">
+        <div style="font-size:15px;font-weight:700;margin-bottom:12px">注册账号</div>
+        <div class="fld"><div class="lb"><i>*</i>学号</div><div class="grow"><div class="inp">2023123456</div><div class="tip">10–12 位数字，注册后不可修改</div></div></div>
+        <div class="fld"><div class="lb"><i>*</i>真实姓名</div><div class="grow"><div class="inp ph2">张</div><div class="tip bad">姓名需与学籍一致，当前与名单不符</div></div></div>
+        <div class="fld"><div class="lb"><i>*</i>密码</div><div class="grow"><div class="inp">••••••••</div><div class="tip">8–20 位，含字母与数字</div></div></div>
+        <div class="fld"><div class="lb"><i>*</i>确认密码</div><div class="grow"><div class="inp">••••••••</div></div></div>
+        <div class="fld"><div class="lb">宿舍楼</div><div class="grow"><div class="inp">东区 6 号楼（选填，影响排序与交割）</div></div></div>
+        <div class="fld"><div class="lb"></div><div class="grow"><button class="btn pri">注 册</button>
+          <span class="muted" style="margin-left:10px;cursor:pointer" data-go="s1">已有账号，去登录</span></div></div>
+        <div class="muted">注册成功后跳回登录页，不自动登录。</div>
+      </div>
+    </div>
+    <div class="states">
+      <div class="st"><b>空态</b>字段全空，提交按钮可点但提交后逐项标红。</div>
+      <div class="st e"><b>错误态</b>①学号不在名单：“该学号不在班级名单中，请联系辅导员” ②姓名不匹配：姓名框标红 ③学号已注册：跳登录并提示。</div>
+      <div class="st l"><b>加载态</b>提交按钮“注册中…”，成功后出现“注册成功，1 秒后跳转登录”。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>注册成功 → 01 登录；顶部“去登录” → 01</div>
+  </section>
+
+  <!-- ============ 03 首页 ============ -->
+  <section class="screen" id="s3">
+    <div class="head"><h2>03 首页 · 商品广场</h2><span class="route">/</span>
+      <span class="mods"><span class="mod">模块2 分页/搜索</span><span class="mod">标签筛选</span><span class="mod">信用排序</span></span></div>
+    <div class="hint">卡片固定层级：图 → 标题 → 价格 → 楼栋 + 信用分 → 交割方式角标；标签最多 2 个。</div>
+    <div class="frame">
+      <div class="bar"><span class="logo">楼里清</span><div class="search">搜索：考研数学 660</div>
+        <span class="muted">消息 3</span><button class="btn pri" data-go="s5">发布闲置</button><span class="muted">阿哲 ▾</span></div>
+      <div class="cats">
+        <span class="c on">全部</span><span class="c">考研资料</span><span class="c">教材</span><span class="c">数码</span>
+        <span class="c">宿舍生活</span><span class="c">运动</span><span class="c">其他</span>
+        <span class="c hot">毕业清仓 · 6 月专区</span>
+      </div>
+      <div class="filters">
+        <span class="sel">楼栋：全部 ▾</span><span class="sel">价格：0–50 ▾</span>
+        <label class="chk"><input type="checkbox" checked>仅看可自提</label>
+        <span class="sel">排序：综合 ▾</span>
+        <span class="muted">共 86 件 · 已按“信用 + 新鲜度 + 同楼栋”排序</span>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ph thumb">图</div><div class="t">考研数学 660 题 第 3 版</div><div class="p">¥25</div>
+          <div class="m"><span>东区6号楼 · 信用102</span><span>8 收藏</span></div>
+          <div style="margin-top:4px"><span class="tag on">考研资料</span><span class="badge pick">自提</span><span class="badge ok">4.6★ 12</span></div></div>
+        <div class="card"><div class="ph thumb">图</div><div class="t">宿舍小台灯 护眼</div><div class="p">¥15</div>
+          <div class="m"><span>东区6号楼 · 信用98</span><span>5 收藏</span></div>
+          <div style="margin-top:4px"><span class="tag">宿舍生活</span><span class="badge pick">自提</span><span class="badge">面交</span></div></div>
+        <div class="card"><div class="ph thumb">图</div><div class="t">山地自行车 二手九成新</div><div class="p">¥180</div>
+          <div class="m"><span>西区3号楼 · 信用110</span><span>12 收藏</span></div>
+          <div style="margin-top:4px"><span class="badge big">大件·需搬运</span><span class="badge meet">仅面交</span></div></div>
+        <div class="card dim"><div class="ph thumb">已预订</div><div class="t">插排 小米 6 孔</div><div class="p">¥10</div>
+          <div class="m"><span>东区6号楼 · 信用100</span></div>
+          <div style="margin-top:4px"><span class="badge mute">已预订</span></div></div>
+        <div class="card"><div class="ph thumb">图</div><div class="t">考研英语真题 近十年</div><div class="p">免费</div>
+          <div class="m"><span>东区6号楼 · 信用115</span><span>20 收藏</span></div>
+          <div style="margin-top:4px"><span class="tag on">免费赠送</span><span class="badge pick">自提</span></div></div>
+        <div class="card dim"><div class="ph thumb">已售出</div><div class="t">显示器 24 寸</div><div class="p">¥300</div>
+          <div class="m"><span>西区3号楼 · 信用120</span></div>
+          <div style="margin-top:4px"><span class="badge mute">已售出</span></div></div>
+      </div>
+      <div class="pager"><span>‹</span><span>1</span><span>2</span><span>3</span><span>…</span><span>8</span><span>›</span></div>
+    </div>
+    <div class="states">
+      <div class="st"><b>空态</b>“没找到「考研数学 660 题」。换个关键词，或缩小到具体分类看看。”——不出现“以后会有”“可以发布求购”之类承诺。</div>
+      <div class="st e"><b>错误态</b>列表加载失败：整块替换为“加载失败，点击重试”，保留顶部搜索与筛选条件。</div>
+      <div class="st l"><b>加载态</b>6 个骨架卡（灰块 + 闪动），筛选栏保持可点。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>卡片 → 04 详情；发布闲置 → 05；消息 → 08 个人中心·消息；点「毕业清仓」→ 同页带筛选条件（复用列表页，无新页面）</div>
+  </section>
+
+  <!-- ============ 04 详情 ============ -->
+  <section class="screen" id="s4">
+    <div class="head"><h2>04 商品详情 / 预约交割弹窗</h2><span class="route">/items/:id</span>
+      <span class="mods"><span class="mod">模块2 详情</span><span class="mod">模块3 图片</span><span class="mod">交割方式能力集</span></span></div>
+    <div class="hint">交割方式下拉只列卖家声明的能力；大件禁用自提；卖家 7 天未活跃则禁用预约。</div>
+    <div class="frame">
+      <div class="row">
+        <div style="width:340px;flex:0 0 340px">
+          <div class="ph" style="height:250px">商品大图</div>
+          <div class="row" style="margin-top:8px;gap:6px">
+            <div class="ph" style="width:56px;height:56px">图1</div><div class="ph" style="width:56px;height:56px">图2</div>
+            <div class="ph" style="width:56px;height:56px">图3</div><div class="ph" style="width:56px;height:56px">图4</div>
+          </div>
+        </div>
+        <div class="col grow" style="gap:8px">
+          <div style="font-size:15px;font-weight:700">考研数学 660 题 第 3 版（含笔记）</div>
+          <div style="color:var(--warn);font-size:20px;font-weight:700">¥25 <span class="muted" style="font-size:12px;font-weight:400">原价 ¥59</span></div>
+          <div class="muted">九成新 · 东区 6 号楼 · 3 小时前发布 · 浏览 138</div>
+          <div class="tags"><span class="tag on">考研资料</span><span class="tag">可议价</span></div>
+          <div class="kpi" style="padding:8px 10px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="kv" style="gap:2px 10px">
+                <span class="k">卖家</span><span>阿哲 · 2023****56</span>
+                <span class="k">信用</span><span>102 分 · 4.6★（12 条）· 成交 34 单</span>
+                <span class="k">活跃</span><span>3 小时前活跃</span>
+              </div>
+              <span class="badge ok">信誉良好</span>
+            </div>
+          </div>
+          <div class="row" style="gap:8px;margin-top:4px">
+            <button class="btn" style="flex:1">♡ 收藏 8</button>
+            <button class="btn pri" style="flex:2" data-open="m-book">预约交割</button>
+          </div>
+          <div class="muted" style="font-size:11.5px">
+            交割方式：<span class="badge pick">自提 · 东区驿站</span><span class="badge meet">面交 · 工作日晚上</span><br>
+            卖家声明：投递后你会收到 6 位取件码，48 小时内到驿站自取。
+          </div>
+        </div>
+      </div>
+      <div class="sec">商品描述</div>
+      <div class="ph" style="height:72px;align-items:flex-start;padding:8px;justify-content:flex-start;color:#777">
+        第 3 版，只做了前 40 页，其余全新。笔记是铅笔的，可以擦。东区驿站自提，或工作日晚上 6 号楼下面交。
+      </div>
+      <div class="sec">卖家在售（3）</div>
+      <div class="row"><div class="ph" style="height:64px;flex:1">同类商品卡</div><div class="ph" style="height:64px;flex:1">同类商品卡</div><div class="ph" style="height:64px;flex:1">同类商品卡</div></div>
+    </div>
+
+    <div class="states">
+      <div class="st"><b>空态</b>商品已售出/下架：图片正常显示，右侧按钮替换为“该商品已售出”，不出现预约入口。</div>
+      <div class="st e"><b>错误态</b>①打开时已被别人预订：顶部黄条“手慢了，已被预订”，预约按钮置灰 ②自己的商品：按钮替换为“这是你发布的商品，去管理” ③卖家 7 天未活跃：按钮禁用 + “卖家近期未上线，暂不可预约”。</div>
+      <div class="st l"><b>加载态</b>左侧大图骨架 + 右侧文字灰条，预约按钮置灰。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>预约交割 → 弹窗 → 提交 → 06 收银台；收藏 → 08 我的收藏；卖家卡片 → 卖家主页</div>
+
+    <!-- 弹窗：预约交割 -->
+    <div class="mask" id="m-book">
+      <div class="dlg">
+        <h3>预约交割</h3>
+        <div class="dsub">考研数学 660 题 第 3 版 · ¥25 · 卖家 阿哲</div>
+        <div class="fld"><div class="lb"><i>*</i>交割方式</div><div class="grow">
+          <div class="inp">自提点交付（推荐）▾</div>
+          <div class="tip">卖家仅支持：自提点；当面交付未开启</div></div></div>
+        <div class="fld"><div class="lb"><i>*</i>自提点</div><div class="grow">
+          <div class="inp">东区驿站（08:00–22:00）▾</div>
+          <div class="tip">仅列出该卖家声明可投递的点位</div></div></div>
+        <div class="fld"><div class="lb">备注</div><div class="grow"><div class="inp">周六下午来取</div></div></div>
+        <div class="fld" style="margin-bottom:0"><div class="lb"></div><div class="grow">
+          <div class="tip bad">大件商品：本商品已标记“需搬运”，自提点不可选（示例态）</div>
+          <div class="tip">提交后请在 15 分钟内完成支付，否则订单关闭、商品释放。</div></div></div>
+        <div class="foot"><button class="btn" data-close>取消</button><button class="btn pri" data-go="s6">提交并去支付</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 发布 ============ -->
+  <section class="screen" id="s5">
+    <div class="head"><h2>05 发布商品 / Excel 批量上架</h2><span class="route">/publish</span>
+      <span class="mods"><span class="mod">模块2 发布</span><span class="mod">模块3 上传+导入</span><span class="mod">标签 ≤3</span></span></div>
+    <div class="hint">发布即进“待审核”；标签只能从字典勾选；勾选面交后才出现时段选择。</div>
+    <div class="frame">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:14px;font-weight:700">发布闲置</div>
+        <button class="btn" data-open="m-import">Excel 批量上架</button>
+      </div>
+      <div class="form">
+        <div class="fld"><div class="lb"><i>*</i>标题</div><div class="grow"><div class="inp">考研数学 660 题 第 3 版（含笔记）</div><div class="tip">4–60 字</div></div></div>
+        <div class="fld"><div class="lb"><i>*</i>分类</div><div class="grow"><div class="inp">考研资料 / 数学 ▾</div></div></div>
+        <div class="fld"><div class="lb"><i>*</i>价格</div><div class="grow"><div class="inp">25.00</div><div class="tip">0 表示免费赠送，请同时勾选“免费赠送”标签</div></div></div>
+        <div class="fld"><div class="lb">原价</div><div class="grow"><div class="inp">59.00</div></div></div>
+        <div class="fld"><div class="lb"><i>*</i>成色</div><div class="grow"><div class="inp">九成新 ▾</div></div></div>
+        <div class="fld"><div class="lb"><i>*</i>宿舍楼</div><div class="grow"><div class="inp">东区 6 号楼 ▾（默认取个人资料）</div></div></div>
+        <div class="fld"><div class="lb"><i>*</i>图片</div><div class="grow">
+          <div class="imgs"><div class="ph u">+</div><div class="ph u">图1</div><div class="ph u">图2</div><div class="ph u">图3</div></div>
+          <div class="tip">1–6 张，jpg/png/webp，单张 ≤5MB</div></div></div>
+        <div class="fld"><div class="lb">标签</div><div class="grow">
+          <span class="tag on">考研资料 ✓</span><span class="tag on">可议价 ✓</span><span class="tag">打包出售</span><span class="tag">免费赠送</span><span class="tag">仅限自提</span><span class="tag">支持验货</span>
+          <div class="tip">最多选 3 个，已选 2 个</div></div></div>
+        <div class="fld"><div class="lb"><i>*</i>交割方式</div><div class="grow">
+          <label class="chk"><input type="checkbox" checked>自提点交付（默认）</label>
+          <label class="chk"><input type="checkbox">当面交付</label>
+          <div class="sel" style="display:inline-block">可面交时段：工作日晚上 / 周末白天 ▾</div>
+          <div class="tip">卖家声明的能力集，买家只能在其中选择；勾选“面交”后才需要选时段</div></div></div>
+        <div class="fld"><div class="lb">大件</div><div class="grow">
+          <label class="chk"><input type="checkbox">需搬运（大件）</label>
+          <div class="tip">勾选后买家不能选自提点，只能面交或送货</div></div></div>
+        <div class="fld"><div class="lb">描述</div><div class="grow"><div class="ph" style="height:70px;justify-content:flex-start;padding:8px;color:#999">补充说明：版本、瑕疵、取货时间…</div></div></div>
+        <div class="fld"><div class="lb"></div><div class="grow"><button class="btn pri">提交审核</button><span class="muted" style="margin-left:10px">提交后进入待审核，通过后自动上架</span></div></div>
+      </div>
+    </div>
+
+    <div class="states">
+      <div class="st"><b>空态</b>首次进入：图片区只有“+”，标签全部未选，交割方式默认勾自提。</div>
+      <div class="st e"><b>错误态</b>①图片超过 6 张：“最多 6 张” ②标签超过 3 个：第 4 个不可点 ③未选交割方式：“请至少选择一种交割方式” ④价格格式错误：输入框标红。</div>
+      <div class="st l"><b>加载态</b>提交按钮“提交中…”，成功后整页替换为“已提交审核”结果卡 + “查看我发布的”。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>提交成功 → 08 我发布的（待审核）；Excel 批量上架 → 导入弹窗 → 结果明细</div>
+
+    <!-- 弹窗：批量导入 -->
+    <div class="mask" id="m-import">
+      <div class="dlg" style="width:600px">
+        <h3>Excel 批量上架</h3>
+        <div class="dsub">一次最多 100 行；失败行不会整批回滚，成功行照常进待审核。</div>
+        <div class="row" style="gap:10px;align-items:center;margin-bottom:10px">
+          <button class="btn sm">下载模板</button><button class="btn sm">选择文件</button><span class="muted">selected.xlsx（18 行）</span>
+        </div>
+        <div class="table">
+          <div class="tr th"><div class="td c2">结果</div><div class="td c3">说明</div></div>
+          <div class="tr"><div class="td c2"><span class="badge ok">成功 12</span></div><div class="td c3">已进入待审核队列</div></div>
+          <div class="tr"><div class="td c2"><span class="badge warn">失败 3</span></div><div class="td c3">第 4 行：价格不是数字；第 9 行：分类不存在；第 15 行：标题超过 60 字</div></div>
+        </div>
+        <div class="foot"><button class="btn" data-close>关闭</button><button class="btn pri" data-close>知道了</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 收银台 ============ -->
+  <section class="screen" id="s6">
+    <div class="head"><h2>06 收银台（15 分钟锁单）</h2><span class="route">/pay/:orderNo</span>
+      <span class="mods"><span class="mod">模拟支付</span><span class="mod">15 分钟锁单</span></span></div>
+    <div class="hint">支付通道是模拟网关；倒计时只在前端显示，关单以后端时间为准。</div>
+    <div class="frame" style="max-width:720px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:14px;font-weight:700">确认支付</div>
+        <div style="color:var(--warn);font-size:13px">剩余 <b id="cd" style="font-family:Consolas,monospace;font-size:16px">15:00</b> 自动关闭</div>
+      </div>
+      <div class="kpi" style="margin-bottom:12px">
+        <div class="row" style="align-items:center">
+          <div class="ph" style="width:64px;height:64px">图</div>
+          <div class="grow">
+            <div style="font-size:13px;font-weight:600">考研数学 660 题 第 3 版（含笔记）</div>
+            <div class="muted">卖家 阿哲 · 自提点：东区驿站 · 08:00–22:00</div>
+          </div>
+          <div style="color:var(--warn);font-weight:700;font-size:18px">¥25.00</div>
+        </div>
+      </div>
+      <div class="sec">支付方式</div>
+      <div class="col" style="gap:8px;margin-bottom:12px">
+        <label class="chk"><input type="radio" name="pay"> 微信支付（模拟）</label>
+        <label class="chk"><input type="radio" name="pay" checked> 支付宝（模拟）</label>
+      </div>
+      <div class="notice">资金通道为模拟网关，不会产生真实扣款；换真实通道只需替换网关实现，验签与幂等逻辑不变。</div>
+      <button class="btn pri" style="width:100%" data-go="s7">确认支付 ¥25.00</button>
+      <div class="muted" style="text-align:center;margin-top:8px">15 分钟内未支付，订单自动关闭，商品释放给其他人</div>
+    </div>
+    <div class="states">
+      <div class="st"><b>空态</b>不适用（必须从预约进入，直接访问无订单号时跳 404）。</div>
+      <div class="st e"><b>错误态</b>①支付失败：“支付未成功，可重试” ②已超时：整页替换为“订单已关闭”+ 返回首页 ③重复支付：提示“该订单已支付，正在跳转”。</div>
+      <div class="st l"><b>加载态</b>按钮“支付中…”，禁用返回；成功后跳 07 并 toast“支付成功”。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>支付成功 → 07 订单详情（已支付·待确认）；超时 → 03 首页 + 站内信“订单已关闭”</div>
+  </section>
+
+  <!-- ============ 07 订单 ============ -->
+  <section class="screen" id="s7">
+    <div class="head"><h2>07 订单详情 / 交割码</h2><span class="route">/orders/:id</span>
+      <span class="mods"><span class="mod">状态机</span><span class="mod">交割码</span><span class="mod">双方信息对称</span></span></div>
+    <div class="hint">交割码只在“已投递”后对买家可见；操作按钮随身份和状态切换。</div>
+    <div class="frame" style="max-width:820px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:14px;font-weight:700">订单 20261121001</div>
+        <span class="badge warn">待投递</span>
+      </div>
+      <div class="steps" style="margin-top:18px">
+        <div class="step done">已支付</div><div class="step now">待投递</div><div class="step">待取件</div><div class="step">已完成</div>
+      </div>
+      <div class="codebox">
+        <div class="lb2">卖家投递后，你将看到 6 位取件码</div>
+        <div class="code" style="color:#c3ccd6">— — — — — —</div>
+        <div class="lb2">投递后 48 小时内到「东区驿站」自取</div>
+      </div>
+      <div class="kpi">
+        <div class="row" style="align-items:center">
+          <div class="ph" style="width:60px;height:60px">图</div>
+          <div class="grow"><div style="font-weight:600">考研数学 660 题 第 3 版</div><div class="muted">¥25.00 · 自提点交付</div></div>
+          <div style="text-align:right">
+            <div class="muted">卖家</div><div>阿哲 · 2023****56</div><div class="muted">信用 102 · 4.6★</div>
+          </div>
+        </div>
+        <div class="hr"></div>
+        <div class="row" style="align-items:center">
+          <div class="ph" style="width:56px;height:56px">投递照片</div>
+          <div class="grow"><div style="font-weight:600">投递凭证（卖家上传）</div><div class="muted">拍摄时间 2026-11-21 16:42 · 东区驿站 3 号格</div></div>
+          <span class="badge">待上传</span>
+        </div>
+      </div>
+      <div class="sec">操作</div>
+      <div class="row" style="gap:8px">
+        <button class="btn" data-go="s8">返回我的订单</button>
+        <button class="btn danger">取消订单（已支付将退款）</button>
+        <button class="btn pri">我已投递 · 上传照片</button>
+      </div>
+      <div class="muted" style="margin-top:8px">当前视角：<b>卖家</b>（切换身份后按钮随之变化：买家看到“输入取件码”“评价”）</div>
+    </div>
+    <div class="states">
+      <div class="st"><b>空态</b>订单不存在或不属于当前用户：跳 13 的 404 / 403，不显示任何订单字段。</div>
+      <div class="st e"><b>错误态</b>①取件码错误：“取件码不正确，还可尝试 4 次”，5 次锁定 30 分钟 ②并发操作：409“订单状态已变更，请刷新” ③超时：整页“订单已关闭，商品已退回在售”。</div>
+      <div class="st l"><b>加载态</b>时间轴与码区骨架；操作按钮全部置灰。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>投递 → 码区变为 6 位数字（买家可见）；输码完成 → 状态转“已完成”并出现“去评价”；评价 → 评价弹窗</div>
+  </section>
+
+  <!-- ============ 08 个人中心 ============ -->
+  <section class="screen" id="s8">
+    <div class="head"><h2>08 个人中心</h2><span class="route">/me</span>
+      <span class="mods"><span class="mod">模块2 我的数据</span><span class="mod">收藏</span><span class="mod">信用流水</span></span></div>
+    <div class="hint">买卖不分角色：同一个人同时有“正在卖”和“正在买”。</div>
+    <div class="frame">
+      <div class="notice"><span>你有 1 笔订单待支付，剩余 <b>12:31</b>，超时将自动关闭</span><button class="btn sm" data-go="s6">去支付</button></div>
+      <div class="pc">
+        <div class="menu">
+          <a class="on">概览</a><a>我发布的</a><a>我买到的</a><a>我卖出的</a>
+          <a>我的收藏</a><a>我的评价</a><a>信用分</a>
+        </div>
+        <div class="grow">
+          <div class="duo" style="margin-bottom:12px">
+            <div class="kpi"><div class="l">我正在卖</div><div class="n">3</div><div class="muted">2 在售 · 1 待取件</div></div>
+            <div class="kpi"><div class="l">我正在买</div><div class="n">2</div><div class="muted">1 待确认 · 1 已完成</div></div>
+          </div>
+          <div class="sec">我发布的</div>
+          <div class="table">
+            <div class="tr th"><div class="td c3">标题</div><div class="td c4">状态</div><div class="td c5">浏览</div><div class="td c5">收藏</div><div class="td c6">意向度</div></div>
+            <div class="tr"><div class="td c3">考研数学 660 题 第 3 版</div><div class="td c4"><span class="badge ok">在售</span></div><div class="td c5">138</div><div class="td c5">8</div><div class="td c6">5.8%</div></div>
+            <div class="tr"><div class="td c3">宿舍小台灯</div><div class="td c4"><span class="badge warn">待取件</span></div><div class="td c5">92</div><div class="td c5">5</div><div class="td c6">5.4%</div></div>
+            <div class="tr"><div class="td c3">插排 小米 6 孔</div><div class="td c4"><span class="badge mute">已预订</span></div><div class="td c5">61</div><div class="td c5">2</div><div class="td c6">3.3%</div></div>
+          </div>
+          <div class="sec">我的收藏（示例条目）</div>
+          <div class="line"><span>考研英语真题 近十年 · <span class="badge ok">在售</span></span><span class="muted">东区6号楼 · ¥0</span></div>
+          <div class="line"><span>显示器 24 寸 · <span class="badge mute">已售出</span></span><span class="muted">灰态保留，可点进详情</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="states">
+      <div class="st"><b>空态</b>没有收藏：“还没有收藏。看到想买又拿不准的，先点个 ♡，免得回头找不到。”</div>
+      <div class="st e"><b>错误态</b>信用流水加载失败：仅该区块显示“重试”，页面其它区块不受影响（分区独立失败）。</div>
+      <div class="st l"><b>加载态</b>概览数字显示“—”，表格骨架 3 行。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>待支付通知 → 06；我发布的 → 05 编辑；收藏 → 04 详情；信用分 → 流水时间线（弹窗）</div>
+  </section>
+
+  <!-- ============ 09 看板 ============ -->
+  <section class="screen" id="s9">
+    <div class="head"><h2>09 数据看板</h2><span class="route">/admin/dashboard</span>
+      <span class="mods"><span class="mod">模块4 看板</span><span class="mod">≥2 图表</span></span></div>
+    <div class="hint">三个图都要能用真实数据算出来，口径写在图例里；不做“用户数”这类没信息量的卡。</div>
+    <div class="frame">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:14px;font-weight:700">运营概览</div>
+        <span class="sel">近 30 天 ▾</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">待审核</div><div class="n">12</div></div>
+        <div class="kpi"><div class="l">待处理举报</div><div class="n">3</div></div>
+        <div class="kpi"><div class="l">在售商品</div><div class="n">86</div></div>
+        <div class="kpi"><div class="l">今日成交</div><div class="n">9</div></div>
+      </div>
+      <div class="charts">
+        <div class="chart wide">
+          <h4>成交与上架（按月）</h4><div class="cs">口径：已完成订单数 / 新增商品数；用于看 6 月毕业季、12 月底考研、1 月期末三峰</div>
+          <svg width="100%" height="130" viewBox="0 0 760 130" preserveAspectRatio="none">
+            <g stroke="#e6e8ea"><line x1="0" y1="30" x2="760" y2="30"/><line x1="0" y1="65" x2="760" y2="65"/><line x1="0" y1="100" x2="760" y2="100"/></g>
+            <polyline fill="none" stroke="#8ba3c0" stroke-width="2" points="20,95 80,88 140,80 200,70 260,52 320,40 380,62 440,74 500,70 560,44 620,30 680,26 740,36"/>
+            <polyline fill="none" stroke="#c9b48e" stroke-width="2" stroke-dasharray="4 3" points="20,105 80,100 140,92 200,86 260,70 320,58 380,76 440,90 500,86 560,60 620,44 680,38 740,50"/>
+            <g fill="#9aa4b0" font-size="9"><text x="20" y="124">3月</text><text x="200" y="124">6月</text><text x="380" y="124">9月</text><text x="560" y="124">12月</text><text x="720" y="124">1月</text></g>
+          </svg>
+          <div class="legend"><span><i></i>成交</span><span><i class="b"></i>上架</span></div>
+        </div>
+        <div class="chart">
+          <h4>交割方式与平均交割时长</h4><div class="cs">口径：delivered_at − paid_at，按模式分组</div>
+          <div style="margin-top:6px">
+            <div class="muted" style="font-size:11px">自提点 · 占 78%</div>
+            <div style="height:14px;background:#e8ecef;border-radius:2px;margin:3px 0 2px"><div style="width:78%;height:14px;background:#8ba3c0;border-radius:2px"></div></div>
+            <div style="text-align:right;font-size:11px;color:#3f6ea8">平均 6.2 小时</div>
+            <div class="muted" style="font-size:11px;margin-top:8px">当面交付 · 占 22%</div>
+            <div style="height:14px;background:#e8ecef;border-radius:2px;margin:3px 0 2px"><div style="width:22%;height:14px;background:#c9b48e;border-radius:2px"></div></div>
+            <div style="text-align:right;font-size:11px;color:#8a7444">平均 1.8 天</div>
+          </div>
+        </div>
+        <div class="chart">
+          <h4>货架治理 · 近 30 天</h4><div class="cs">口径：自动下架数、休眠数、寄存超期数</div>
+          <svg width="100%" height="96" viewBox="0 0 340 96">
+            <g fill="#b9c4d2"><rect x="30" y="46" width="28" height="38"/><rect x="110" y="30" width="28" height="54"/><rect x="190" y="58" width="28" height="26"/><rect x="270" y="66" width="28" height="18"/></g>
+            <g font-size="9" fill="#8a929c"><text x="30" y="94">自动下架 14</text><text x="110" y="94">休眠 22</text><text x="190" y="94">寄存超期 6</text><text x="270" y="94">举报下架 3</text></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="states">
+      <div class="st"><b>空态</b>新部署无数据：“还没有可统计的数据。先跑几笔订单，这里会自动出来。”</div>
+      <div class="st e"><b>错误态</b>单个图表失败：只该图显示“数据加载失败”，其余图正常（不整页崩）。</div>
+      <div class="st l"><b>加载态</b>指标卡显示“—”，图表区骨架灰块。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>指标卡「待审核」→ 10；「待处理举报」→ 11；图表不设跳转</div>
+  </section>
+
+  <!-- ============ 10 审核 ============ -->
+  <section class="screen" id="s10">
+    <div class="head"><h2>10 商品审核</h2><span class="route">/admin/items</span>
+      <span class="mods"><span class="mod">模块5 内容审核</span><span class="mod">批量通过</span><span class="mod">审核员回避</span></span></div>
+    <div class="hint">只能批量通过；驳回必须逐条写理由。</div>
+    <div class="frame">
+      <div class="cats"><span class="c on">待审核 12</span><span class="c">已通过 214</span><span class="c">已驳回 9</span></div>
+      <div class="notice"><span>已自动隐藏你发布的 2 件商品（审核员回避规则）</span><span class="muted">R2</span></div>
+      <div class="table">
+        <div class="tr th"><div class="td c1">☑</div><div class="td c2">图</div><div class="td c3">标题</div><div class="td c4">卖家</div><div class="td c5">楼栋</div><div class="td c6">价格</div><div class="td c7">操作</div></div>
+        <div class="tr"><div class="td c1">☑</div><div class="td c2"><div class="ph" style="height:34px">图</div></div><div class="td c3">考研数学 660 题 第 3 版</div><div class="td c4">阿哲</div><div class="td c5">东区6号楼</div><div class="td c6">¥25</div><div class="td c7"><button class="btn sm">通过</button> <button class="btn sm" data-open="m-reject">驳回</button></div></div>
+        <div class="tr"><div class="td c1">☑</div><div class="td c2"><div class="ph" style="height:34px">图</div></div><div class="td c3">代写毕业论文 包过</div><div class="td c4">王五</div><div class="td c5">西区3号楼</div><div class="td c6">¥800</div><div class="td c7"><button class="btn sm">通过</button> <button class="btn sm" data-open="m-reject">驳回</button></div></div>
+        <div class="tr"><div class="td c1">☑</div><div class="td c2"><div class="ph" style="height:34px">图</div></div><div class="td c3">二手键盘 87 键</div><div class="td c4">李四</div><div class="td c5">东区1号楼</div><div class="td c6">¥60</div><div class="td c7"><button class="btn sm">通过</button> <button class="btn sm" data-open="m-reject">驳回</button></div></div>
+      </div>
+      <div style="margin-top:10px"><button class="btn pri">批量通过（已选 3）</button><span class="muted" style="margin-left:10px">驳回不支持批量</span></div>
+    </div>
+    <div class="states">
+      <div class="st"><b>空态</b>“队列已清空，当前没有待审核商品。”</div>
+      <div class="st e"><b>错误态</b>①已被他人审核：409“该商品已被处理，已刷新队列” ②驳回未填理由：按钮禁用 + 红字。</div>
+      <div class="st l"><b>加载态</b>表格骨架 3 行，批量按钮置灰。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>通过 → 商品回 03 在售；驳回 → 站内信通知卖家（含理由）</div>
+
+    <div class="mask" id="m-reject">
+      <div class="dlg">
+        <h3>驳回商品</h3>
+        <div class="dsub">卖家会收到驳回理由，可修改后重新提交。</div>
+        <div class="fld"><div class="lb"><i>*</i>理由</div><div class="grow">
+          <div class="inp">信息不完整 ▾</div>
+          <div class="tip">快捷选项：信息不完整 / 疑似违禁品 / 图片不清晰 / 描述与分类不符 / 其他</div></div></div>
+        <div class="fld"><div class="lb">补充</div><div class="grow"><div class="inp">请补充版本与成色</div></div></div>
+        <div class="foot"><button class="btn" data-close>取消</button><button class="btn pri" data-close>确认驳回</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 举报 ============ -->
+  <section class="screen" id="s11">
+    <div class="head"><h2>11 举报处置</h2><span class="route">/admin/reports</span>
+      <span class="mods"><span class="mod">模块5 内容审核</span><span class="mod">处置+申诉</span></span></div>
+    <div class="hint">处置结果只产出三件事：信用分、商品状态、账号状态——没有“退款”。</div>
+    <div class="frame">
+      <div class="row" style="align-items:flex-start">
+        <div style="width:250px;flex:0 0 250px">
+          <div class="cats"><span class="c on">待处理 3</span><span class="c">已处理 27</span></div>
+          <div class="kpi" style="margin-bottom:8px;border-color:#d9c3a8;background:#fdfaf6">
+            <div style="font-size:12px;font-weight:600">虚假描述 · 商品</div>
+            <div class="muted">举报人 2023****11 · 2 小时前</div>
+            <div style="margin-top:4px"><span class="badge warn">待处理</span></div>
+          </div>
+          <div class="kpi" style="margin-bottom:8px"><div style="font-size:12px;font-weight:600">违禁品 · 商品</div><div class="muted">举报人 2023****42 · 5 小时前</div></div>
+          <div class="kpi"><div style="font-size:12px;font-weight:600">骚扰 · 用户</div><div class="muted">举报人 2023****08 · 昨天</div></div>
+        </div>
+        <div class="grow">
+          <div class="sec">被举报对象</div>
+          <div class="kpi">
+            <div class="row" style="align-items:center"><div class="ph" style="width:56px;height:56px">图</div>
+              <div class="grow"><div style="font-weight:600">显示器 24 寸 · ¥300</div><div class="muted">卖家 阿哲 · 信用 102 · 历史被举报 2 次</div></div>
+              <span class="badge ok">在售</span></div>
+          </div>
+          <div class="sec">举报内容</div>
+          <div class="kv" style="border:1px solid var(--line2);border-radius:3px;padding:9px">
+            <span class="k">类型</span><span>虚假描述</span>
+            <span class="k">说明</span><span>描述写“无坏点”，实物左下角有一条竖线</span>
+            <span class="k">证据</span><span><span class="ph" style="width:64px;height:48px;display:inline-flex">截图</span></span>
+          </div>
+          <div class="sec">处置</div>
+          <div class="fld"><div class="lb">备注</div><div class="grow"><div class="inp">描述与实物不符，证据清晰</div></div></div>
+          <div class="row" style="gap:8px">
+            <button class="btn danger">下架并扣 10 分</button>
+            <button class="btn">驳回举报</button>
+            <button class="btn">封禁账号</button>
+          </div>
+          <div class="hr"></div>
+          <div class="muted">被处置方申诉（1 次）：显示子记录 → <span class="badge warn">申诉中</span> · 由管理员终审</div>
+        </div>
+      </div>
+    </div>
+    <div class="states">
+      <div class="st"><b>空态</b>左侧“暂无待处理举报”，右侧显示占位说明，不自动选中任意一条。</div>
+      <div class="st e"><b>错误态</b>①与自己相关：整页提示“该举报涉及你自己，已移交其他审核员” ②已处理：详情只读 + “已被 XX 处理”。</div>
+      <div class="st l"><b>加载态</b>左列表骨架，右侧详情灰条。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>下架 → 商品 offline + 双方站内信；扣分 → 12 用户档案的信用流水可见</div>
+  </section>
+
+  <!-- ============ 12 用户管理 ============ -->
+  <section class="screen" id="s12">
+    <div class="head"><h2>12 用户管理</h2><span class="route">/admin/users</span>
+      <span class="mods"><span class="mod">模块5 基础维护</span><span class="mod">RBAC</span></span></div>
+    <div class="hint">角色变更会撤销该用户全部会话，强制重新登录。</div>
+    <div class="frame">
+      <div class="filters">
+        <div class="inp" style="max-width:160px">学号 / 姓名</div>
+        <span class="sel">角色：全部 ▾</span><span class="sel">状态：全部 ▾</span>
+        <button class="btn">查询</button>
+      </div>
+      <div class="table">
+        <div class="tr th"><div class="td c3">学号 / 姓名</div><div class="td c4">学院班级</div><div class="td c5">角色</div><div class="td c5">信用</div><div class="td c6">状态</div><div class="td c7">操作</div></div>
+        <div class="tr"><div class="td c3">2023123456 / 阿哲</div><div class="td c4">计算机 2301</div><div class="td c5">学生</div><div class="td c5">102</div><div class="td c6"><span class="badge ok">启用</span></div><div class="td c7"><button class="btn sm">档案</button> <button class="btn sm">禁用</button></div></div>
+        <div class="tr"><div class="td c3">2023011008 / 林一</div><div class="td c4">计算机 2301</div><div class="td c5">审核员</div><div class="td c5">98</div><div class="td c6"><span class="badge ok">启用</span></div><div class="td c7"><button class="btn sm">档案</button> <button class="btn sm">改角色</button></div></div>
+        <div class="tr" style="opacity:.55"><div class="td c3">2023000001 / 管理员（我）</div><div class="td c4">—</div><div class="td c5">管理员</div><div class="td c5">120</div><div class="td c6"><span class="badge ok">启用</span></div><div class="td c7"><button class="btn sm" disabled>改角色</button></div></div>
+      </div>
+      <div class="muted" style="margin-top:6px">当前登录行置灰：不能修改自己的身份，也不能禁用自己。</div>
+      <div class="hr"></div>
+      <div class="sec">档案抽屉（点「档案」展开）</div>
+      <div class="kpi">
+        <div class="kv">
+          <span class="k">学号</span><span>2023123456 · 张哲 · 计算机学院 2301 班 · 东区 6 号楼</span>
+          <span class="k">信用</span><span>102 分（优秀） · 4.6★（12 条） · 成交 34 单</span>
+        </div>
+        <div class="hr"></div>
+        <div class="line"><span>11-20 · <span class="badge warn">−5</span> 自提爽约</span><span class="muted">余额 97</span></div>
+        <div class="line"><span>11-12 · <span class="badge ok">+2</span> 完成交易</span><span class="muted">余额 102</span></div>
+        <div class="line"><span>11-05 · <span class="badge ok">+2</span> 完成交易</span><span class="muted">余额 100</span></div>
+      </div>
+    </div>
+    <div class="states">
+      <div class="st"><b>空态</b>搜索无结果：“没有匹配的用户，检查学号是否完整。”</div>
+      <div class="st e"><b>错误态</b>①改自己角色：按钮禁用 + 提示 ②只剩一名管理员时降级他人：拒绝并说明 ③禁用成功后被禁用者下一次请求即 401。</div>
+      <div class="st l"><b>加载态</b>表格骨架；档案抽屉显示“加载中”。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>档案 → 信用流水；改角色 → 确认弹窗（提示强制重新登录）；禁用 → 10/11 的回避规则</div>
+  </section>
+
+  <!-- ============ 13 异常 ============ -->
+  <section class="screen" id="s13">
+    <div class="head"><h2>13 异常页</h2><span class="route">/403 · /404 · 账号禁用</span>
+      <span class="mods"><span class="mod">路由守卫</span><span class="mod">即时失效</span></span></div>
+    <div class="hint">“没登录”跳登录，“没权限”跳 403，两者不能混。</div>
+    <div class="frame">
+      <div class="row">
+        <div class="kpi grow" style="text-align:center;padding:26px">
+          <div style="font-size:26px;font-weight:700;color:#bbb">403</div>
+          <div style="margin:6px 0">你没有权限访问这个页面</div>
+          <div class="muted">当前身份：学生 · 这是审核员/管理员入口</div>
+          <div style="margin-top:10px"><button class="btn">返回首页</button> <button class="btn">切换账号</button></div>
+        </div>
+        <div class="kpi grow" style="text-align:center;padding:26px">
+          <div style="font-size:26px;font-weight:700;color:#bbb">404</div>
+          <div style="margin:6px 0">页面不存在，或商品已被删除</div>
+          <div class="muted">链接可能已失效</div>
+          <div style="margin-top:10px"><button class="btn">返回首页</button> <button class="btn">去逛在售</button></div>
+        </div>
+        <div class="kpi grow" style="text-align:center;padding:26px;border-color:#e0b0a4;background:#fff8f7">
+          <div style="font-size:18px;font-weight:700;color:#a4573a">账号已被禁用</div>
+          <div style="margin:6px 0;font-size:12px">你的账号已被管理员停用，无法继续交易</div>
+          <div class="muted">如有疑问，请联系辅导员或学生会</div>
+          <div style="margin-top:10px"><button class="btn">退出登录</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="states">
+      <div class="st"><b>空态</b>不适用。</div>
+      <div class="st e"><b>错误态</b>这三个页面本身就是错误态；禁用页会在任意请求返回 401 时全局接管，不需要用户手动跳转。</div>
+      <div class="st l"><b>加载态</b>不适用（403/404 判定在路由层，无异步）。</div>
+    </div>
+    <div class="flow"><b>跳转：</b>返回首页 → 03；切换账号 → 01（清空 Pinia 后跳转）</div>
+  </section>
+
+  <!-- ============ 跳转关系图 ============ -->
+  <section class="screen" id="vflow">
+    <div class="head"><h2>14 页面跳转关系</h2></div>
+    <div class="hint">主流程一条线走完，六模块全覆盖；旁支是异常与后台。</div>
+    <table class="flowtable">
+      <tr><th style="width:110px">从</th><th style="width:200px">触发</th><th style="width:110px">到</th><th>说明</th></tr>
+      <tr><td>01 登录</td><td>登录成功</td><td>03 / 10 / 09</td><td>按角色分流：student → 首页；auditor → 举报队列；admin → 看板</td></tr>
+      <tr><td>01 登录</td><td>去注册</td><td>02 注册</td><td>注册成功回 01，不自动登录</td></tr>
+      <tr><td>03 首页</td><td>点卡片</td><td>04 详情</td><td>已售出/已预订卡片仍可点开，详情为只读态</td></tr>
+      <tr><td>04 详情</td><td>预约交割</td><td>弹窗</td><td>只列卖家声明的方式；大件禁用自提；卖家 7 天未活跃禁用</td></tr>
+      <tr><td>弹窗</td><td>提交并去支付</td><td>06 收银台</td><td>商品置 reserved，15 分钟倒计时开始</td></tr>
+      <tr><td>06 收银台</td><td>支付成功</td><td>07 订单详情</td><td>状态 paid，等卖家确认</td></tr>
+      <tr><td>06 收银台</td><td>15 分钟超时</td><td>03 首页</td><td>订单 expired，商品回 on_sale，发站内信</td></tr>
+      <tr><td>07 订单</td><td>卖家投递</td><td>07 同页</td><td>状态 delivered，交割码对买家可见，48h 倒计时</td></tr>
+      <tr><td>07 订单</td><td>买家输码</td><td>07 同页</td><td>completed，商品 sold，信用 +2，出现“去评价”</td></tr>
+      <tr><td>03 首页</td><td>发布闲置</td><td>05 发布</td><td>提交后进 pending，回 08 我发布的</td></tr>
+      <tr><td>05 发布</td><td>Excel 批量上架</td><td>弹窗</td><td>成功行入库，失败行返回行号与原因</td></tr>
+      <tr><td>08 个人中心</td><td>待支付通知</td><td>06 收银台</td><td>同一订单可继续支付</td></tr>
+      <tr><td>09 看板</td><td>指标卡</td><td>10 / 11</td><td>待审核 → 审核队列；待处理举报 → 举报处置</td></tr>
+      <tr><td>10 审核</td><td>通过</td><td>03 首页</td><td>商品 on_sale，卖家收站内信</td></tr>
+      <tr><td>11 举报</td><td>下架并扣分</td><td>12 档案</td><td>信用流水可查，商品 offline</td></tr>
+      <tr><td>任意</td><td>无权限 / 不存在</td><td>13</td><td>403 / 404 / 禁用三个页面</td></tr>
+    </table>
+    <div class="note" style="margin-top:14px">
+      <b>非页面跳转（状态驱动）：</b>
+      <ul>
+        <li>商品：<code>pending → on_sale → reserved → sold</code>；异常支线 <code>rejected / offline</code>（含 seller_inactive、pickup_timeout）</li>
+        <li>订单：<code>unpaid → paid → confirmed → delivered → completed</code>；支线 <code>refunded / cancelled</code></li>
+        <li>寄存：商品超时未取 → 保持 <code>on_sale</code> 并记 <code>storage_location_id</code>，卖家可一键“已取回”</li>
+      </ul>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<script>
+  const screens = document.querySelectorAll('.screen');
+  function show(id){
+    screens.forEach(s => s.classList.toggle('on', s.id === id));
+    document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.go === id));
+    window.scrollTo({top:0, behavior:'auto'});
+    if (id === 's6') startCountdown();
+  }
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]');
+    if (go){ show(go.dataset.go); return; }
+    const open = e.target.closest('[data-open]');
+    if (open){ const m = document.getElementById(open.dataset.open); if (m) m.classList.add('on'); return; }
+    if (e.target.closest('[data-close]')){ e.target.closest('.mask').classList.remove('on'); return; }
+    if (e.target.classList && e.target.classList.contains('mask')) e.target.classList.remove('on');
+  });
+  let timer = null;
+  function startCountdown(){
+    const el = document.getElementById('cd');
+    if (!el) return;
+    let left = 15 * 60;
+    clearInterval(timer);
+    const tick = () => {
+      const m = String(Math.floor(left / 60)).padStart(2, '0');
+      const s = String(left % 60).padStart(2, '0');
+      el.textContent = m + ':' + s;
+      el.style.color = left < 60 ? '#b4472f' : '#8a6428';
+      if (left-- <= 0){ clearInterval(timer); el.textContent = '已关闭'; }
+    };
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+  const init = (location.hash || '').replace('#','');
+  show(document.getElementById(init) ? init : 's1');
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.replace('#','');
+    if (document.getElementById(id)) show(id);
+  });
+</script>
+</body>
+</html>

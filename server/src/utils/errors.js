@@ -17,6 +17,27 @@ export const CODES = {
   FORBIDDEN: 1010, // 403 无权限
   NOT_FOUND: 1011, // 404 资源不存在
   RATE_LIMITED: 1012, // 429 触发限流（登录/注册按 IP）
+
+  // 商品类（2xxx，对应文档 3.2 / 3.3 / 4.3）
+  ITEM_NOT_FOUND: 2001, // 404 商品不存在
+  ITEM_FORBIDDEN: 2002, // 403 非本人 / 审核员回避
+  ITEM_STATUS_CONFLICT: 2003, // 409 当前状态不允许该操作
+  ITEM_RULE_VIOLATION: 2004, // 422 业务规则不满足（大件、标签等）
+  ITEM_TAG_LIMIT: 2005, // 422 标签超过 3 个
+  ITEM_IMAGE_LIMIT: 2006, // 422 图片不在 1–6 张
+  ITEM_HAS_ORDER: 2007, // 409 存在在途订单，禁止下架
+  ITEM_AUDIT_CONFLICT: 2008, // 409 已被其他审核员处理
+
+  // 订单类（3xxx，对应文档 3.4 / 4.4）
+  ORDER_NOT_FOUND: 3001, // 404 订单不存在
+  ORDER_FORBIDDEN: 3002, // 403 非订单参与方
+  ORDER_STATUS_CONFLICT: 3003, // 409 当前状态不允许该操作
+  ORDER_ITEM_UNAVAILABLE: 3004, // 409 商品已被预订 / 已售出
+  ORDER_DELIVERY_INVALID: 3005, // 422 交割方式或点位不匹配
+  ORDER_SELLER_INACTIVE: 3006, // 422 卖家长期未上线
+  ORDER_LIMIT: 3007, // 429 未支付订单过多
+  PAY_SIGN_INVALID: 3008, // 400 支付回调签名/金额不合法
+
   INTERNAL: 5000
 };
 

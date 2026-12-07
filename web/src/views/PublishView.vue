@@ -1,0 +1,336 @@
+<template>
+  <div class="app-shell">
+    <AppHeader />
+
+    <main class="app-main">
+      <section class="panel">
+        <div class="panel-title">
+          <h2>发布闲置</h2>
+          <span>提交后进入待审核，审核通过才会上架</span>
+        </div>
+
+        <el-form :model="form" label-width="92px" class="publish-form" @submit.prevent>
+          <el-form-item label="标题" required :error="errors.title">
+            <el-input v-model="form.title" maxlength="60" show-word-limit placeholder="如：考研数学 660 题 第 3 版（含笔记）" />
+          </el-form-item>
+
+          <el-form-item label="分类" required :error="errors.categoryId">
+            <el-cascader
+              v-model="form.categoryPath"
+              :options="categoryOptions"
+              :props="{ value: 'id', label: 'name', children: 'children', emitPath: true }"
+              placeholder="请选择二级分类"
+              style="width: 320px"
+              @change="onCategoryChange"
+            />
+          </el-form-item>
+
+          <el-form-item label="价格" required :error="errors.price">
+            <el-input v-model="form.price" placeholder="0.00" style="width: 160px">
+              <template #prepend>¥</template>
+            </el-input>
+            <span class="field-tip">0 元请把出售类型选为「免费赠送」</span>
+          </el-form-item>
+
+          <el-form-item label="原价" :error="errors.originalPrice">
+            <el-input v-model="form.originalPrice" placeholder="选填" style="width: 160px">
+              <template #prepend>¥</template>
+            </el-input>
+          </el-form-item>
+
+          <el-form-item label="成色" required :error="errors.conditionLevel">
+            <el-select v-model="form.conditionLevel" style="width: 160px">
+              <el-option v-for="(label, key) in CONDITION_LABELS" :key="key" :label="label" :value="key" />
+            </el-select>
+          </el-form-item>
+
+          <el-form-item label="出售类型">
+            <el-select v-model="form.saleType" style="width: 160px">
+              <el-option v-for="(label, key) in SALE_TYPE_LABELS" :key="key" :label="label" :value="key" />
+            </el-select>
+          </el-form-item>
+
+          <el-form-item label="所在楼栋" required :error="errors.building">
+            <el-input v-model="form.building" placeholder="如：东区6号楼" style="width: 220px" />
+          </el-form-item>
+
+          <el-form-item label="图片" required :error="errors.images">
+            <div class="image-area">
+              <div v-for="(url, idx) in form.images" :key="url + idx" class="image-item">
+                <img :src="url" :alt="`图 ${idx + 1}`" />
+                <button type="button" class="remove" @click="removeImage(idx)">×</button>
+              </div>
+              <div v-if="form.images.length < 6" class="image-add">
+                <el-input v-model="imageInput" placeholder="粘贴图片 URL" size="small" @keyup.enter="addImage" />
+                <div class="image-add-actions">
+                  <el-button size="small" @click="addImage">添加</el-button>
+                  <el-button size="small" text @click="useDemoImage">用示例图</el-button>
+                </div>
+              </div>
+            </div>
+            <div class="field-tip">当前版本用图片 URL 占位，第 15 周接入上传接口（1–6 张）</div>
+          </el-form-item>
+
+          <el-form-item label="标签" :error="errors.tagIds">
+            <div class="tag-area">
+              <el-checkbox
+                v-for="tag in tags"
+                :key="tag.id"
+                v-model="selectedTagIds"
+                :value="tag.id"
+                :disabled="selectedTagIds.length >= 3 && !selectedTagIds.includes(tag.id)"
+              >{{ tag.name }}</el-checkbox>
+            </div>
+            <div class="field-tip">最多选 3 个，已选 {{ selectedTagIds.length }} 个</div>
+          </el-form-item>
+
+          <el-form-item label="交割方式" required :error="errors.deliveryMode">
+            <el-checkbox v-model="form.pickup" :disabled="form.isBulky">自提点交付</el-checkbox>
+            <el-checkbox v-model="form.meet">当面交付</el-checkbox>
+            <div v-if="form.isBulky" class="field-tip warn">大件商品不支持自提点，必须选择当面交付</div>
+          </el-form-item>
+
+          <el-form-item v-if="form.meet" label="面交时段" :error="errors.meetSlots">
+            <el-checkbox-group v-model="form.meetSlots">
+              <el-checkbox value="weekday_pm">工作日晚上</el-checkbox>
+              <el-checkbox value="weekend_day">周末白天</el-checkbox>
+              <el-checkbox value="weekend_pm">周末晚上</el-checkbox>
+            </el-checkbox-group>
+          </el-form-item>
+
+          <el-form-item label="大件">
+            <el-checkbox v-model="form.isBulky" @change="onBulkyChange">需要搬运（大件）</el-checkbox>
+            <span class="field-tip">勾选后买家不能选自提点</span>
+          </el-form-item>
+
+          <el-form-item label="描述">
+            <el-input
+              v-model="form.description"
+              type="textarea"
+              :rows="4"
+              maxlength="500"
+              show-word-limit
+              placeholder="补充版本、瑕疵、取货时间等"
+            />
+          </el-form-item>
+
+          <el-form-item>
+            <el-button type="primary" :loading="submitting" @click="submit">提交审核</el-button>
+            <el-button @click="$router.push('/')">取消</el-button>
+          </el-form-item>
+        </el-form>
+      </section>
+    </main>
+  </div>
+</template>
+
+<script setup>
+import { computed, onMounted, reactive, ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { ElMessage } from 'element-plus';
+import AppHeader from '../components/AppHeader.vue';
+import { CONDITION_LABELS, SALE_TYPE_LABELS, createItem, listCategories, listTags } from '../api/item.js';
+import { useAuthStore } from '../stores/auth.js';
+
+const router = useRouter();
+const auth = useAuthStore();
+
+const categories = ref([]);
+const tags = ref([]);
+const selectedTagIds = ref([]);
+const imageInput = ref('');
+const submitting = ref(false);
+const errors = reactive({});
+
+const form = reactive({
+  title: '',
+  categoryPath: [],
+  price: '',
+  originalPrice: '',
+  conditionLevel: 'good',
+  saleType: 'normal',
+  building: auth.user?.building || '',
+  images: [],
+  pickup: true,
+  meet: false,
+  meetSlots: [],
+  isBulky: false,
+  description: ''
+});
+
+const categoryOptions = computed(() => categories.value);
+
+async function loadDictionary() {
+  try {
+    const [catData, tagData] = await Promise.all([listCategories(), listTags('item')]);
+    categories.value = catData.tree || [];
+    tags.value = tagData.list || [];
+  } catch (e) {
+    ElMessage.error(e?.message || '字典加载失败');
+  }
+}
+
+function onCategoryChange() {
+  delete errors.categoryId;
+}
+
+function onBulkyChange(checked) {
+  if (checked) {
+    form.pickup = false;
+    form.meet = true;
+    if (!form.meetSlots.length) form.meetSlots = ['weekend_day'];
+  }
+}
+
+function addImage() {
+  const url = imageInput.value.trim();
+  if (!url) return;
+  if (form.images.length >= 6) {
+    ElMessage.warning('最多 6 张图片');
+    return;
+  }
+  form.images.push(url);
+  imageInput.value = '';
+}
+
+function useDemoImage() {
+  imageInput.value = '/uploads/demo-1.jpg';
+  addImage();
+}
+
+function removeImage(idx) {
+  form.images.splice(idx, 1);
+}
+
+function validate() {
+  Object.keys(errors).forEach((key) => delete errors[key]);
+  if (!form.title.trim() || form.title.trim().length < 4) errors.title = '标题需为 4–60 个字符';
+  const categoryId = form.categoryPath[form.categoryPath.length - 1];
+  if (!categoryId) errors.categoryId = '请选择商品分类';
+  if (form.price === '' || Number(form.price) < 0) errors.price = '请填写价格';
+  if (!form.building.trim()) errors.building = '请填写所在楼栋';
+  if (!form.images.length) errors.images = '至少添加 1 张图片';
+  if (!form.pickup && !form.meet) errors.deliveryMode = '请至少选择一种交割方式';
+  if (form.meet && !form.meetSlots.length) errors.meetSlots = '开启面交需选择时段';
+  return Object.keys(errors).length === 0;
+}
+
+async function submit() {
+  if (!validate()) {
+    ElMessage.warning('请检查表单中标红的字段');
+    return;
+  }
+
+  const categoryId = form.categoryPath[form.categoryPath.length - 1];
+  const deliveryMode = [];
+  if (form.pickup) deliveryMode.push('pickup');
+  if (form.meet) deliveryMode.push('meet');
+
+  submitting.value = true;
+  try {
+    const data = await createItem({
+      title: form.title.trim(),
+      categoryId,
+      price: Number(form.price),
+      originalPrice: form.originalPrice === '' ? undefined : Number(form.originalPrice),
+      conditionLevel: form.conditionLevel,
+      saleType: form.saleType,
+      building: form.building.trim(),
+      images: form.images,
+      deliveryMode,
+      meetSlots: form.meet ? form.meetSlots : [],
+      isBulky: form.isBulky,
+      tagIds: selectedTagIds.value,
+      description: form.description
+    });
+    ElMessage.success('已提交审核，通过后自动上架');
+    router.push(`/items/${data.itemId}`);
+  } catch (e) {
+    const fields = e?.data?.fields;
+    if (fields) {
+      Object.assign(errors, fields);
+      ElMessage.warning('有字段未通过校验');
+    } else {
+      ElMessage.error(e?.message || '发布失败');
+    }
+  } finally {
+    submitting.value = false;
+  }
+}
+
+onMounted(loadDictionary);
+</script>
+
+<style scoped>
+.panel-title {
+  align-items: flex-end;
+}
+
+.publish-form {
+  max-width: 720px;
+}
+
+.field-tip {
+  color: var(--lq-ink-2);
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.field-tip.warn {
+  color: var(--lq-danger);
+}
+
+.image-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.image-item {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--lq-line);
+}
+
+.image-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(29, 43, 38, 0.65);
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.image-add {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.image-add-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.tag-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+</style>

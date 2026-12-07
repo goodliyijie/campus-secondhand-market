@@ -5,6 +5,7 @@
  */
 import { test, before, after, describe } from 'node:test';
 import assert from 'node:assert/strict';
+import 'dotenv/config';
 import mysql from 'mysql2/promise';
 import bcrypt from 'bcryptjs';
 
@@ -68,10 +69,14 @@ before(async () => {
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD ?? 'root',
-    database: process.env.DB_NAME || 'loulqing'
+    password: process.env.DB_PASSWORD ?? '',
+    database: process.env.DB_NAME || 'loulqing',
+    // MySQL 8 的 caching_sha2_password 在非 TLS 连接下需要允许取公钥（本地开发）
+    allowPublicKeyRetrieval: true
   });
   await resetTestUser();
+  // 建号用例固定使用名单里的 20261201002，需先清掉可能存在的旧账号（其它测试也会用到该学号）
+  await conn.query('DELETE FROM user WHERE student_no = ?', ['20261201002']);
   await conn.query(
     `INSERT INTO user (student_no, password_hash, must_change_password, real_name, nickname, role, status, credit_score)
      VALUES (?, ?, 0, ?, ?, 'student', 'active', 100)

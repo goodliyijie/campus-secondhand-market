@@ -115,6 +115,38 @@ npm run test:auth
 1. `admin_account.sql` 原先使用 MySQL 8.0.19+ 的 `INSERT ... AS new_row` 行别名语法，本机 5.7.26 无法执行；改为 `ON DUPLICATE KEY UPDATE ... VALUES()`，5.7/8.0 均可运行。
 2. 文档要求登录密码 8–20 位，而原脚本的初始密码为 5 位 `admin`，会被前端校验拦下；现按 `schema.sql` 注释统一为 `admin@12345`（bcrypt cost=10，`must_change_password=1`）。
 
+## 文档索引
+
+第 12 周冻结的设计文档与原型已收入本仓库，代码与文档同源，便于对照与答辩。
+
+| 文档 | 路径 | 用途 |
+| --- | --- | --- |
+| 产品需求文档（PRD） | `docs/PRD.md` | 定位、范围、角色、流程、规则、验收标准 |
+| 界面需求规格 | `docs/UI-Spec.md` | 13 页 + 6 弹窗，73 条编号需求 |
+| 接口清单 | `docs/接口清单.md` | 约 60 个端点、权限矩阵、幂等清单 |
+| 前端架构与路由 | `docs/前端架构与路由.md` | 路由表、7 条守卫、组件划分、Pinia |
+| 需求冻结清单 | `docs/需求冻结清单.md` | P0/P1/不做清单与变更规则 |
+| 数据库设计说明 | `docs/数据库设计说明.md` | 16 张表逐字段说明、索引与外键策略 |
+| 业务流程与接口说明 | `docs/业务流程与接口说明.docx` | 十条流程图 + 七段式接口描述 |
+| 业务流程图 | `docs/flows/` | F1–F10 各一张 SVG 与 PNG |
+| ER 图 | `docs/ER图.svg` / `docs/ER图.png` | 16 表关系图 |
+| 周报①（模板版） | `docs/周报01-模板版.md` | 第 12 周周报，按课程模板填写 |
+| 数据库连接说明 | `docs/DataGrip连接说明.md` | DataGrip 连接参数与排错 |
+
+**低保真原型**：`prototype/index.html`，浏览器直接打开，13 屏可点击，每屏带空/错/加载态与跳转说明（支持 `#s9` 直达某屏）。
+
+## 本机环境适配说明
+
+开发过程中踩到三个环境坑，已固定处理方式，队友复现时不必再排查：
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 启动前端报 `An Application Control policy has blocked this file`（`rollup.win32-x64-msvc.node`） | Windows 11「智能应用控制」强制拦截未签名原生模块 | 前端固定 **Vite 4 + Rollup 3**（纯 JS，无 `.node` 原生模块）。若系统关闭了智能应用控制，可自行升级到 Vite 5 |
+| 后端连接数据库报 `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED` | MySQL 8 的 `caching_sha2_password` 在非 TLS 连接下需允许取公钥 | `src/db/pool.js` 与测试文件均已设置 `allowPublicKeyRetrieval: true` |
+| 连续跑测试出现大量 429 | 登录接口默认 30 次/10 分钟，测试一轮就会打满 | 限流阈值改为环境变量 `LOGIN_RATE_LIMIT` / `REGISTER_RATE_LIMIT`，开发环境在 `.env` 里放宽 |
+
+`server/.env` 不入库（`.gitignore` 已忽略），新机器复制 `.env.example` 后按本机填写 `DB_PASSWORD`。
+
 ## 尚未实现（后续流程）
 
 `/auth/reset-request`、`/auth/reset-password` 未实现：平台不收集手机号与邮箱，找回密码走管理员重置（重置后 `must_change_password=1` 强制改密）。商品、订单、评价、举报、后台各接口属于 F2–F10，不在本次登录开发范围内。

@@ -11,7 +11,9 @@ export const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   charset: 'utf8mb4',
-  dateStrings: false
+  dateStrings: false,
+  // MySQL 8 的 caching_sha2_password 在非 TLS 连接下需要允许取公钥（本地开发）
+  allowPublicKeyRetrieval: true
 });
 
 export async function query(sql, params = []) {

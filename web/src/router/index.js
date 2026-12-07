@@ -21,16 +21,70 @@ const routes = [
     meta: { title: '首页', requiresAuth: true }
   },
   {
+    path: '/items/:id',
+    name: 'item-detail',
+    component: () => import('../views/ItemDetailView.vue'),
+    meta: { title: '商品详情', requiresAuth: true }
+  },
+  {
+    path: '/publish',
+    name: 'publish',
+    component: () => import('../views/PublishView.vue'),
+    meta: { title: '发布闲置', requiresAuth: true }
+  },
+  {
+    path: '/pay/:id',
+    name: 'checkout',
+    component: () => import('../views/CheckoutView.vue'),
+    meta: { title: '确认支付', requiresAuth: true }
+  },
+  {
+    path: '/orders/:id',
+    name: 'order-detail',
+    component: () => import('../views/OrderDetailView.vue'),
+    meta: { title: '订单详情', requiresAuth: true }
+  },
+  {
+    path: '/me/orders',
+    name: 'my-orders',
+    component: () => import('../views/MyOrdersView.vue'),
+    meta: { title: '我的订单', requiresAuth: true }
+  },
+  {
+    path: '/me/credit',
+    name: 'my-credit',
+    component: () => import('../views/MyCreditView.vue'),
+    meta: { title: '我的信用', requiresAuth: true }
+  },
+  {
     path: '/change-password',
     name: 'change-password',
     component: () => import('../views/ChangePasswordView.vue'),
     meta: { title: '修改密码', requiresAuth: true, skipMustChangeCheck: true }
   },
   {
+    path: '/admin/items',
+    name: 'admin-items',
+    component: () => import('../views/admin/ItemAuditView.vue'),
+    meta: { title: '商品审核', requiresAuth: true, roles: ['auditor', 'admin'] }
+  },
+  {
     path: '/admin/dashboard',
     name: 'admin-dashboard',
     component: () => import('../views/admin/DashboardView.vue'),
     meta: { title: '数据看板', requiresAuth: true, roles: ['admin'] }
+  },
+  {
+    path: '/admin/users',
+    name: 'admin-users',
+    component: () => import('../views/admin/UserManageView.vue'),
+    meta: { title: '用户管理', requiresAuth: true, roles: ['admin'] }
+  },
+  {
+    path: '/admin/dict',
+    name: 'admin-dict',
+    component: () => import('../views/admin/DictView.vue'),
+    meta: { title: '字典维护', requiresAuth: true, roles: ['admin'] }
   },
   {
     path: '/admin/reports',

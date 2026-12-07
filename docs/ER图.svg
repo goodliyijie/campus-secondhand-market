@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1100" viewBox="0 0 1520 1100" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<defs>
+<marker id="crow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#7c8896" stroke-width="1.3"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#000" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="1520" height="1100" fill="#fbfcfd"/>
+<text x="40" y="36" font-size="20" font-weight="700" fill="#22303f">「楼里清」实体关系图（ER）</text>
+<path d="M 290,90 L 330,90 L 330,70 L 350,70" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="304.0" y="85.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="336.0" y="65.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 290,240 L 315,240 L 315,380 L 350,380" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="304.0" y="235.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="336.0" y="375.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 290,215 L 300,215 L 300,38 L 1080,38 L 1080,390 L 1010,390" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="304.0" y="210.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="1024.0" y="385.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 290,380 L 340,380 L 340,250 L 350,250" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="304.0" y="375.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="336.0" y="245.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 290,350 L 330,350 L 330,30 L 790,30 L 790,50" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="304.0" y="345.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="790.0" y="31.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 290,510 L 330,510 L 330,310 L 430,310 L 430,290" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="304.0" y="505.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="430.0" y="299.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 40,520 L 22,520 L 22,20 L 760,20 L 760,50" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="26.0" y="515.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="760.0" y="31.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 290,560 L 305,560 L 305,600 L 350,600" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="304.0" y="555.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="336.0" y="595.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 290,590 L 320,590 L 320,480 L 350,480" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="304.0" y="585.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="336.0" y="475.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 290,640 L 335,640 L 335,780 L 350,780" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="304.0" y="635.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="336.0" y="775.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 165,710 L 165,760" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<circle cx="165" cy="710" r="2.6" fill="#ffffff" stroke="#7c8896" stroke-width="1.2"/>
+<text x="165.0" y="719.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="165.0" y="741.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 40,690 L 22,690 L 22,930 L 40,930" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="26.0" y="685.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="26.0" y="925.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 22,700 L 22,1000 L 702,1000 L 702,520 L 710,520" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<circle cx="22" cy="700" r="2.6" fill="#ffffff" stroke="#7c8896" stroke-width="1.2"/>
+<text x="22.0" y="709.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="696.0" y="515.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 22,1010 L 1060,1010 L 1060,650 L 1010,650" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<circle cx="22" cy="1010" r="2.6" fill="#ffffff" stroke="#7c8896" stroke-width="1.2"/>
+<text x="36.0" y="1005.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="1024.0" y="645.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 22,1020 L 1050,1020 L 1050,770 L 1010,770" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<circle cx="22" cy="1020" r="2.6" fill="#ffffff" stroke="#7c8896" stroke-width="1.2"/>
+<text x="36.0" y="1015.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="1024.0" y="765.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 430,290 L 430,330" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<circle cx="430" cy="290" r="2.6" fill="#ffffff" stroke="#7c8896" stroke-width="1.2"/>
+<text x="430.0" y="299.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="430.0" y="311.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 650,200 L 680,200 L 680,470 L 650,470" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="664.0" y="195.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="664.0" y="465.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 650,120 L 710,120" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="664.0" y="115.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="696.0" y="115.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<path d="M 710,280 L 690,280 L 690,620 L 650,620" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="696.0" y="275.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="664.0" y="615.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<path d="M 650,600 L 672,600 L 672,390 L 710,390" fill="none" stroke="#7c8896" stroke-width="1.25" marker-end="url(#crow)" stroke-linejoin="round"/>
+<text x="664.0" y="595.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">1</text>
+<text x="696.0" y="385.0" font-size="11" font-weight="700" fill="#4b5a68" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3.5">N</text>
+<g filter="url(#sh)">
+<rect x="40" y="50" width="250" height="124" rx="4" fill="#ffffff" stroke="#7c9abf" stroke-width="1.3"/>
+<path d="M40,54 a4,4 0 0 1 4,-4 h242 a4,4 0 0 1 4,4 v26 h-250 z" fill="#e8eff7"/>
+<line x1="40" y1="80" x2="290" y2="80" stroke="#7c9abf" stroke-width="1"/>
+<text x="50" y="70" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">category</text>
+<text x="280" y="70" font-size="12" fill="#5a6876" text-anchor="end">分类</text>
+<text x="50" y="95" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">id</text>
+<rect x="260.8" y="85" width="21.2" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="271.4" y="96" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK</text>
+<text x="50" y="116" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">parent_id</text>
+<rect x="260.8" y="106" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="271.4" y="117" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="50" y="137" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">name</text>
+<text x="50" y="158" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">is_system</text>
+</g>
+<g filter="url(#sh)">
+<rect x="40" y="200" width="250" height="124" rx="4" fill="#ffffff" stroke="#7c9abf" stroke-width="1.3"/>
+<path d="M40,204 a4,4 0 0 1 4,-4 h242 a4,4 0 0 1 4,4 v26 h-250 z" fill="#e8eff7"/>
+<line x1="40" y1="230" x2="290" y2="230" stroke="#7c9abf" stroke-width="1"/>
+<text x="50" y="220" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">tag</text>
+<text x="280" y="220" font-size="12" fill="#5a6876" text-anchor="end">标签字典</text>
+<text x="50" y="245" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">id</text>
+<rect x="260.8" y="235" width="21.2" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="271.4" y="246" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK</text>
+<text x="50" y="266" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">name</text>
+<text x="50" y="287" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">scope</text>
+<text x="50" y="308" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">status</text>
+</g>
+<g filter="url(#sh)">
+<rect x="40" y="320" width="250" height="124" rx="4" fill="#ffffff" stroke="#7c9abf" stroke-width="1.3"/>
+<path d="M40,324 a4,4 0 0 1 4,-4 h242 a4,4 0 0 1 4,4 v26 h-250 z" fill="#e8eff7"/>
+<line x1="40" y1="350" x2="290" y2="350" stroke="#7c9abf" stroke-width="1"/>
+<text x="50" y="340" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">location</text>
+<text x="280" y="340" font-size="12" fill="#5a6876" text-anchor="end">地点字典</text>
+<text x="50" y="365" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">id</text>
+<rect x="260.8" y="355" width="21.2" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="271.4" y="366" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK</text>
+<text x="50" y="386" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">name</text>
+<text x="50" y="407" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">type</text>
+<text x="50" y="428" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">open_hours</text>
+</g>
+<g filter="url(#sh)">
+<rect x="40" y="470" width="250" height="229" rx="4" fill="#ffffff" stroke="#7c9abf" stroke-width="1.3"/>
+<path d="M40,474 a4,4 0 0 1 4,-4 h242 a4,4 0 0 1 4,4 v26 h-250 z" fill="#e8eff7"/>
+<line x1="40" y1="500" x2="290" y2="500" stroke="#7c9abf" stroke-width="1"/>
+<text x="50" y="490" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">user</text>
+<text x="280" y="490" font-size="12" fill="#5a6876" text-anchor="end">用户</text>
+<text x="50" y="515" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">id</text>
+<rect x="260.8" y="505" width="21.2" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="271.4" y="516" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK</text>
+<text x="50" y="536" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">student_no</text>
+<rect x="260.8" y="526" width="21.2" height="14" rx="2" fill="#f7f0e6" stroke="#a3855f" stroke-width="0.8"/>
+<text x="271.4" y="537" font-size="9.5" fill="#a3855f" text-anchor="middle" font-family="Consolas, monospace">UQ</text>
+<text x="50" y="557" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">real_name</text>
+<text x="50" y="578" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">building</text>
+<text x="50" y="599" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">role</text>
+<text x="50" y="620" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">status</text>
+<text x="50" y="641" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">credit_score</text>
+<text x="50" y="662" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">rating_bayes</text>
+<text x="50" y="683" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">last_active_at</text>
+</g>
+<g filter="url(#sh)">
+<rect x="40" y="760" width="250" height="124" rx="4" fill="#ffffff" stroke="#7c9abf" stroke-width="1.3"/>
+<path d="M40,764 a4,4 0 0 1 4,-4 h242 a4,4 0 0 1 4,4 v26 h-250 z" fill="#e8eff7"/>
+<line x1="40" y1="790" x2="290" y2="790" stroke="#7c9abf" stroke-width="1"/>
+<text x="50" y="780" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">student_roster</text>
+<text x="280" y="780" font-size="12" fill="#5a6876" text-anchor="end">班级名单</text>
+<text x="50" y="805" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">id</text>
+<rect x="260.8" y="795" width="21.2" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="271.4" y="806" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK</text>
+<text x="50" y="826" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">student_no</text>
+<rect x="260.8" y="816" width="21.2" height="14" rx="2" fill="#f7f0e6" stroke="#a3855f" stroke-width="0.8"/>
+<text x="271.4" y="827" font-size="9.5" fill="#a3855f" text-anchor="middle" font-family="Consolas, monospace">UQ</text>
+<text x="50" y="847" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">real_name</text>
+<text x="50" y="868" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">batch_no</text>
+</g>
+<g filter="url(#sh)">
+<rect x="40" y="890" width="250" height="103" rx="4" fill="#ffffff" stroke="#7c9abf" stroke-width="1.3"/>
+<path d="M40,894 a4,4 0 0 1 4,-4 h242 a4,4 0 0 1 4,4 v26 h-250 z" fill="#e8eff7"/>
+<line x1="40" y1="920" x2="290" y2="920" stroke="#7c9abf" stroke-width="1"/>
+<text x="50" y="910" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">user_session</text>
+<text x="280" y="910" font-size="12" fill="#5a6876" text-anchor="end">登录会话</text>
+<text x="50" y="935" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">id</text>
+<rect x="260.8" y="925" width="21.2" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="271.4" y="936" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK</text>
+<text x="50" y="956" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">user_id</text>
+<rect x="260.8" y="946" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="271.4" y="957" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="50" y="977" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">expires_at</text>
+</g>
+<g filter="url(#sh)">
+<rect x="350" y="50" width="300" height="229" rx="4" fill="#ffffff" stroke="#7d9f75" stroke-width="1.3"/>
+<path d="M350,54 a4,4 0 0 1 4,-4 h292 a4,4 0 0 1 4,4 v26 h-300 z" fill="#eaf3e6"/>
+<line x1="350" y1="80" x2="650" y2="80" stroke="#7d9f75" stroke-width="1"/>
+<text x="360" y="70" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">item</text>
+<text x="640" y="70" font-size="12" fill="#5a6876" text-anchor="end">商品</text>
+<text x="360" y="95" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">id</text>
+<rect x="620.8" y="85" width="21.2" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="631.4" y="96" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK</text>
+<text x="360" y="116" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">seller_id</text>
+<rect x="620.8" y="106" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="631.4" y="117" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="360" y="137" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">category_id</text>
+<rect x="620.8" y="127" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="631.4" y="138" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="360" y="158" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">title</text>
+<text x="360" y="179" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">price</text>
+<text x="360" y="200" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">delivery_mode</text>
+<text x="360" y="221" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">is_bulky</text>
+<text x="360" y="242" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">status</text>
+<text x="360" y="263" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">storage_location_id</text>
+<rect x="620.8" y="253" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="631.4" y="264" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+</g>
+<g filter="url(#sh)">
+<rect x="350" y="330" width="300" height="82" rx="4" fill="#ffffff" stroke="#7d9f75" stroke-width="1.3"/>
+<path d="M350,334 a4,4 0 0 1 4,-4 h292 a4,4 0 0 1 4,4 v26 h-300 z" fill="#eaf3e6"/>
+<line x1="350" y1="360" x2="650" y2="360" stroke="#7d9f75" stroke-width="1"/>
+<text x="360" y="350" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">item_tag</text>
+<text x="640" y="350" font-size="12" fill="#5a6876" text-anchor="end">商品-标签</text>
+<text x="360" y="375" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">item_id</text>
+<rect x="601.0" y="365" width="41.0" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="621.5" y="376" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK,FK</text>
+<text x="360" y="396" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">tag_id</text>
+<rect x="601.0" y="386" width="41.0" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="621.5" y="397" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK,FK</text>
+</g>
+<g filter="url(#sh)">
+<rect x="350" y="430" width="300" height="82" rx="4" fill="#ffffff" stroke="#7d9f75" stroke-width="1.3"/>
+<path d="M350,434 a4,4 0 0 1 4,-4 h292 a4,4 0 0 1 4,4 v26 h-300 z" fill="#eaf3e6"/>
+<line x1="350" y1="460" x2="650" y2="460" stroke="#7d9f75" stroke-width="1"/>
+<text x="360" y="450" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">favorite</text>
+<text x="640" y="450" font-size="12" fill="#5a6876" text-anchor="end">收藏</text>
+<text x="360" y="475" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">user_id</text>
+<rect x="601.0" y="465" width="41.0" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="621.5" y="476" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK,FK</text>
+<text x="360" y="496" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">item_id</text>
+<rect x="601.0" y="486" width="41.0" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="621.5" y="497" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK,FK</text>
+</g>
+<g filter="url(#sh)">
+<rect x="350" y="530" width="300" height="166" rx="4" fill="#ffffff" stroke="#7d9f75" stroke-width="1.3"/>
+<path d="M350,534 a4,4 0 0 1 4,-4 h292 a4,4 0 0 1 4,4 v26 h-300 z" fill="#eaf3e6"/>
+<line x1="350" y1="560" x2="650" y2="560" stroke="#7d9f75" stroke-width="1"/>
+<text x="360" y="550" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">review</text>
+<text x="640" y="550" font-size="12" fill="#5a6876" text-anchor="end">评价</text>
+<text x="360" y="575" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">id</text>
+<rect x="620.8" y="565" width="21.2" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="631.4" y="576" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK</text>
+<text x="360" y="596" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">order_id</text>
+<rect x="601.0" y="586" width="41.0" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="621.5" y="597" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">UQ,FK</text>
+<text x="360" y="617" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">from_user_id</text>
+<rect x="620.8" y="607" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="631.4" y="618" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="360" y="638" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">to_user_id</text>
+<rect x="620.8" y="628" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="631.4" y="639" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="360" y="659" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">rating</text>
+<text x="360" y="680" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">hidden</text>
+</g>
+<g filter="url(#sh)">
+<rect x="350" y="700" width="300" height="166" rx="4" fill="#ffffff" stroke="#c39a72" stroke-width="1.3"/>
+<path d="M350,704 a4,4 0 0 1 4,-4 h292 a4,4 0 0 1 4,4 v26 h-300 z" fill="#fbf1e8"/>
+<line x1="350" y1="730" x2="650" y2="730" stroke="#c39a72" stroke-width="1"/>
+<text x="360" y="720" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">report</text>
+<text x="640" y="720" font-size="12" fill="#5a6876" text-anchor="end">举报 / 申诉</text>
+<text x="360" y="745" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">id</text>
+<rect x="620.8" y="735" width="21.2" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="631.4" y="746" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK</text>
+<text x="360" y="766" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">target_type</text>
+<text x="360" y="787" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">target_id</text>
+<text x="360" y="808" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">reporter_id</text>
+<rect x="620.8" y="798" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="631.4" y="809" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="360" y="829" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">status</text>
+<text x="360" y="850" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">parent_id</text>
+<rect x="620.8" y="840" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="631.4" y="851" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+</g>
+<g filter="url(#sh)">
+<rect x="710" y="50" width="300" height="229" rx="4" fill="#ffffff" stroke="#7d9f75" stroke-width="1.3"/>
+<path d="M710,54 a4,4 0 0 1 4,-4 h292 a4,4 0 0 1 4,4 v26 h-300 z" fill="#eaf3e6"/>
+<line x1="710" y1="80" x2="1010" y2="80" stroke="#7d9f75" stroke-width="1"/>
+<text x="720" y="70" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">trade_order</text>
+<text x="1000" y="70" font-size="12" fill="#5a6876" text-anchor="end">订单</text>
+<text x="720" y="95" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">id</text>
+<rect x="980.8" y="85" width="21.2" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="991.4" y="96" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK</text>
+<text x="720" y="116" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">order_no</text>
+<rect x="980.8" y="106" width="21.2" height="14" rx="2" fill="#f7f0e6" stroke="#a3855f" stroke-width="0.8"/>
+<text x="991.4" y="117" font-size="9.5" fill="#a3855f" text-anchor="middle" font-family="Consolas, monospace">UQ</text>
+<text x="720" y="137" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">item_id</text>
+<rect x="980.8" y="127" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="991.4" y="138" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="720" y="158" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">buyer_id</text>
+<rect x="980.8" y="148" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="991.4" y="159" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="720" y="179" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">seller_id</text>
+<rect x="980.8" y="169" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="991.4" y="180" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="720" y="200" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">location_id</text>
+<rect x="980.8" y="190" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="991.4" y="201" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="720" y="221" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">status</text>
+<text x="720" y="242" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">pay_deadline</text>
+<text x="720" y="263" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">pickup_deadline</text>
+</g>
+<g filter="url(#sh)">
+<rect x="710" y="350" width="300" height="82" rx="4" fill="#ffffff" stroke="#7d9f75" stroke-width="1.3"/>
+<path d="M710,354 a4,4 0 0 1 4,-4 h292 a4,4 0 0 1 4,4 v26 h-300 z" fill="#eaf3e6"/>
+<line x1="710" y1="380" x2="1010" y2="380" stroke="#7d9f75" stroke-width="1"/>
+<text x="720" y="370" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">review_tag</text>
+<text x="1000" y="370" font-size="12" fill="#5a6876" text-anchor="end">评价-标签</text>
+<text x="720" y="395" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">review_id</text>
+<rect x="961.0" y="385" width="41.0" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="981.5" y="396" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK,FK</text>
+<text x="720" y="416" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">tag_id</text>
+<rect x="961.0" y="406" width="41.0" height="14" rx="2" fill="#e9eef6" stroke="#6f86a6" stroke-width="0.8"/>
+<text x="981.5" y="417" font-size="9.5" fill="#6f86a6" text-anchor="middle" font-family="Consolas, monospace">PK,FK</text>
+</g>
+<g filter="url(#sh)">
+<rect x="710" y="450" width="300" height="124" rx="4" fill="#ffffff" stroke="#c39a72" stroke-width="1.3"/>
+<path d="M710,454 a4,4 0 0 1 4,-4 h292 a4,4 0 0 1 4,4 v26 h-300 z" fill="#fbf1e8"/>
+<line x1="710" y1="480" x2="1010" y2="480" stroke="#c39a72" stroke-width="1"/>
+<text x="720" y="470" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">credit_log</text>
+<text x="1000" y="470" font-size="12" fill="#5a6876" text-anchor="end">信用流水</text>
+<text x="720" y="495" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">user_id</text>
+<rect x="980.8" y="485" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="991.4" y="496" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="720" y="516" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">delta</text>
+<text x="720" y="537" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">reason</text>
+<text x="720" y="558" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">balance</text>
+</g>
+<g filter="url(#sh)">
+<rect x="710" y="580" width="300" height="124" rx="4" fill="#ffffff" stroke="#c39a72" stroke-width="1.3"/>
+<path d="M710,584 a4,4 0 0 1 4,-4 h292 a4,4 0 0 1 4,4 v26 h-300 z" fill="#fbf1e8"/>
+<line x1="710" y1="610" x2="1010" y2="610" stroke="#c39a72" stroke-width="1"/>
+<text x="720" y="600" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">audit_log</text>
+<text x="1000" y="600" font-size="12" fill="#5a6876" text-anchor="end">后台审计</text>
+<text x="720" y="625" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">admin_id</text>
+<rect x="980.8" y="615" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="991.4" y="626" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="720" y="646" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">target_type</text>
+<text x="720" y="667" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">action</text>
+<text x="720" y="688" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">ip</text>
+</g>
+<g filter="url(#sh)">
+<rect x="710" y="720" width="300" height="103" rx="4" fill="#ffffff" stroke="#c39a72" stroke-width="1.3"/>
+<path d="M710,724 a4,4 0 0 1 4,-4 h292 a4,4 0 0 1 4,4 v26 h-300 z" fill="#fbf1e8"/>
+<line x1="710" y1="750" x2="1010" y2="750" stroke="#c39a72" stroke-width="1"/>
+<text x="720" y="740" font-size="13.5" font-weight="700" fill="#1f2c3a" font-family="Consolas, monospace">message</text>
+<text x="1000" y="740" font-size="12" fill="#5a6876" text-anchor="end">站内信</text>
+<text x="720" y="765" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">user_id</text>
+<rect x="980.8" y="755" width="21.2" height="14" rx="2" fill="#eef4ec" stroke="#6f8f66" stroke-width="0.8"/>
+<text x="991.4" y="766" font-size="9.5" fill="#6f8f66" text-anchor="middle" font-family="Consolas, monospace">FK</text>
+<text x="720" y="786" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">type</text>
+<text x="720" y="807" font-size="11.5" fill="#2f3d4b" font-family="Consolas, monospace">is_read</text>
+</g>
+<g><rect x="1070" y="380" width="410" height="300" rx="4" fill="#ffffff" stroke="#d5dde5" stroke-width="1"/>
+<text x="1084" y="404" font-size="13" font-weight="700" fill="#22303f">图例</text>
+<rect x="1084" y="417" width="22" height="14" rx="2" fill="#e8eff7" stroke="#7c9abf"/>
+<text x="1114" y="428" font-size="11.5" fill="#3c4a58">主数据：用户 / 分类 / 标签 / 地点 / 名单 / 会话</text>
+<rect x="1084" y="443" width="22" height="14" rx="2" fill="#eaf3e6" stroke="#7d9f75"/>
+<text x="1114" y="454" font-size="11.5" fill="#3c4a58">交易：商品 / 订单 / 评价 / 关联表</text>
+<rect x="1084" y="469" width="22" height="14" rx="2" fill="#fbf1e8" stroke="#c39a72"/>
+<text x="1114" y="480" font-size="11.5" fill="#3c4a58">治理：举报 / 信用 / 审计 / 站内信</text>
+<text x="1084" y="520" font-size="11" fill="#66757f">PK 主键 · FK 外键 · UQ 唯一</text>
+<text x="1084" y="539" font-size="11" fill="#66757f">1 ─ N：一对多；1 ─ 1：一对一</text>
+<text x="1084" y="558" font-size="11" fill="#66757f">user 与 trade_order 的买方/卖方</text>
+<text x="1084" y="577" font-size="11" fill="#66757f">两条外键合并绘制为一条</text>
+<text x="1084" y="596" font-size="11" fill="#66757f">仅显示主键与外键；完整字段</text>
+<text x="1084" y="615" font-size="11" fill="#66757f">见《数据库设计说明》</text>
+<text x="1084" y="662" font-size="10.5" fill="#94a0aa">共 16 张表 · 26 个外键 · 第 12 周冻结</text>
+</g>
+</svg>

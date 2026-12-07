@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="826" viewBox="0 0 632 826" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c8896"/></marker></defs>
+<rect width="632" height="826" fill="#fbfcfd"/>
+<text x="46" y="38" font-size="17" font-weight="700" fill="#22303f">F1 · 登录与身份</text>
+<line x1="141.0" y1="130" x2="141.0" y2="168" stroke="#7c8896" stroke-width="1.2" marker-end="url(#ar)"/>
+<line x1="141.0" y1="226" x2="141.0" y2="258" stroke="#7c8896" stroke-width="1.2" marker-end="url(#ar)"/>
+<line x1="239.0" y1="296.0" x2="294" y2="294.0" stroke="#7c8896" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="266.5" y="290.0" font-size="10.5" fill="#5b6672" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3">是</text>
+<line x1="141.0" y1="332" x2="141.0" y2="354" stroke="#7c8896" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="153.0" y="343.0" font-size="10.5" fill="#5b6672" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3">否</text>
+<line x1="239.0" y1="392.0" x2="294" y2="390.0" stroke="#7c8896" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="266.5" y="386.0" font-size="10.5" fill="#5b6672" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3">否</text>
+<path d="M 314,418 L 314,430 L 22,430 L 22,198.0 L 44,198.0" fill="none" stroke="#7c8896" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+<line x1="141.0" y1="428" x2="141.0" y2="450" stroke="#7c8896" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="153.0" y="439.0" font-size="10.5" fill="#5b6672" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3">是</text>
+<line x1="239.0" y1="488.0" x2="294" y2="486.0" stroke="#7c8896" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="266.5" y="482.0" font-size="10.5" fill="#5b6672" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3">是</text>
+<line x1="141.0" y1="524" x2="141.0" y2="552" stroke="#7c8896" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="153.0" y="538.0" font-size="10.5" fill="#5b6672" text-anchor="middle" paint-order="stroke" stroke="#fbfcfd" stroke-width="3">否</text>
+<path d="M 314,322 L 314,334 L 10,334 L 10,198.0 L 44,198.0" fill="none" stroke="#7c8896" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+<text x="15" y="266.0" font-size="9.5" fill="#8a96a2" text-anchor="start">15 分钟后</text>
+<line x1="141.0" y1="610" x2="141.0" y2="648" stroke="#7c8896" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="46" y="74" width="190" height="56" rx="28.0" fill="#e8f0e9" stroke="#6f9170" stroke-width="1.3"/>
+<text x="141.0" y="106.5" font-size="11.5" fill="#243240" text-anchor="middle">打开登录页</text>
+<rect x="46" y="170" width="190" height="56" rx="4" fill="#eef2f7" stroke="#7c93b3" stroke-width="1.3"/>
+<text x="141.0" y="202.5" font-size="11.5" fill="#243240" text-anchor="middle">输入学号 + 密码</text>
+<polygon points="141.0,260 239.0,296.0 141.0,332 43.0,296.0" fill="#fdf4e7" stroke="#c09a63" stroke-width="1.3"/>
+<text x="141.0" y="300.5" font-size="11.5" fill="#243240" text-anchor="middle">连续失败≥5次？</text>
+<rect x="296" y="266" width="190" height="56" rx="4" fill="#eef2f7" stroke="#7c93b3" stroke-width="1.3"/>
+<text x="391.0" y="298.5" font-size="11.5" fill="#243240" text-anchor="middle">锁定 15 分钟</text>
+<polygon points="141.0,356 239.0,392.0 141.0,428 43.0,392.0" fill="#fdf4e7" stroke="#c09a63" stroke-width="1.3"/>
+<text x="141.0" y="396.5" font-size="11.5" fill="#243240" text-anchor="middle">学号密码正确？</text>
+<rect x="296" y="362" width="190" height="56" rx="4" fill="#eef2f7" stroke="#7c93b3" stroke-width="1.3"/>
+<text x="391.0" y="394.5" font-size="11.5" fill="#243240" text-anchor="middle">提示错误 + 计数+1</text>
+<polygon points="141.0,452 239.0,488.0 141.0,524 43.0,488.0" fill="#fdf4e7" stroke="#c09a63" stroke-width="1.3"/>
+<text x="141.0" y="492.5" font-size="11.5" fill="#243240" text-anchor="middle">账号被禁用？</text>
+<rect x="296" y="458" width="190" height="56" rx="4" fill="#eef2f7" stroke="#7c93b3" stroke-width="1.3"/>
+<text x="391.0" y="490.5" font-size="11.5" fill="#243240" text-anchor="middle">拒绝登录</text>
+<rect x="46" y="554" width="190" height="56" rx="4" fill="#eef2f7" stroke="#7c93b3" stroke-width="1.3"/>
+<text x="141.0" y="578.5" font-size="11.5" fill="#243240" text-anchor="middle">签发 access </text>
+<text x="141.0" y="594.5" font-size="11.5" fill="#243240" text-anchor="middle">2h + refresh 7d</text>
+<rect x="46" y="650" width="190" height="56" rx="28.0" fill="#e9edf4" stroke="#6d7f9a" stroke-width="1.5"/>
+<text x="141.0" y="674.5" font-size="11.5" fill="#243240" text-anchor="middle">按角色分流：学生→首页 </text>
+<text x="141.0" y="690.5" font-size="11.5" fill="#243240" text-anchor="middle">/ 审核员→举报 / 管理员→看板</text>
+</svg>

@@ -242,7 +242,9 @@ CREATE TABLE `trade_order` (
   `status`            ENUM('unpaid','paid','confirmed','delivered','completed','refunded','cancelled') NOT NULL DEFAULT 'unpaid',
   `pay_deadline`      DATETIME        NOT NULL             COMMENT 'created_at + 15min',
   `trade_code_hash`   CHAR(64)        DEFAULT NULL         COMMENT '确认时生成，存哈希',
+  `trade_code`        CHAR(6)         DEFAULT NULL         COMMENT '演示用明文码：买家需多次回显，生产环境应改为加密存储',
   `trade_code_attempts` TINYINT       NOT NULL DEFAULT 0   COMMENT '输错 5 次锁定',
+  `trade_code_locked_until` DATETIME  DEFAULT NULL         COMMENT '交割码锁定截止时间（30 分钟）',
   `pay_channel`       ENUM('wechat','alipay') DEFAULT NULL,
   `pay_trade_no`      VARCHAR(40)     DEFAULT NULL,
   `paid_at`           DATETIME        DEFAULT NULL,
@@ -351,7 +353,7 @@ CREATE TABLE `credit_log` (
   `remark`     VARCHAR(100)    DEFAULT NULL,
   `created_at` DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
-  UNIQUE KEY `uk_ref_reason` (`ref_type`,`ref_id`,`reason`),
+  UNIQUE KEY `uk_user_ref_reason` (`user_id`,`ref_type`,`ref_id`,`reason`),
   KEY `idx_user_time` (`user_id`,`created_at`),
   CONSTRAINT `fk_credit_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='信用流水';
