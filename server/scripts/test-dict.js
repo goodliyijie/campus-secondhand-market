@@ -84,6 +84,12 @@ async function main() {
   });
   check('分类停用', disable.status === 200 && disable.body.data.status === 'disabled');
 
+  const removeCat = await api(`/admin/dict/categories/${catId}`, {
+    method: 'DELETE',
+    token: adminToken
+  });
+  check('删除空分类', removeCat.status === 200 && removeCat.body.data?.deleted === true, JSON.stringify(removeCat.body));
+
   const systemCat = cats.body.data.list.find((row) => row.isSystem);
   if (systemCat) {
     const block = await api(`/admin/dict/categories/${systemCat.id}`, {

@@ -21,6 +21,7 @@ export const ROLE_LABELS = {
 export const listDictCategories = () => http.get('/admin/dict/categories').then(unwrap);
 export const createDictCategory = (payload) => http.post('/admin/dict/categories', payload).then(unwrap);
 export const updateDictCategory = (id, payload) => http.patch(`/admin/dict/categories/${id}`, payload).then(unwrap);
+export const deleteDictCategory = (id) => http.delete(`/admin/dict/categories/${id}`).then(unwrap);
 
 export const listDictTags = (scope = '') => http.get('/admin/dict/tags', { params: { scope } }).then(unwrap);
 export const createDictTag = (payload) => http.post('/admin/dict/tags', payload).then(unwrap);

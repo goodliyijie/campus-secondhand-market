@@ -103,6 +103,33 @@ export async function updateCategory({ adminId, categoryId, name, sort, status, 
   return { categoryId, name: nextName, status: status || row.status };
 }
 
+export async function deleteCategory({ adminId, categoryId, ip }) {
+  const row = await queryOne('SELECT id, name, is_system FROM category WHERE id = ?', [categoryId]);
+  if (!row) throw new AppError(404, CODES.NOT_FOUND, '分类不存在');
+  if (row.is_system) throw new AppError(422, CODES.FORBIDDEN, '「其他」兜底分类不可删除');
+
+  const children = await query(`SELECT id FROM category WHERE parent_id = ? LIMIT 1`, [categoryId]);
+  if (children.length) throw new AppError(422, CODES.INVALID_PARAMS, '请先删除或迁移子分类');
+
+  const used = await query(`SELECT id FROM item WHERE category_id = ? LIMIT 1`, [categoryId]);
+  if (used.length) throw new AppError(422, CODES.INVALID_PARAMS, '该分类下还有商品，请先迁移商品');
+
+  await withTransaction(async (conn) => {
+    await conn.query('DELETE FROM category WHERE id = ?', [categoryId]);
+    await writeAudit(conn, {
+      adminId,
+      targetType: 'category',
+      targetId: categoryId,
+      action: 'delete',
+      before: row.name,
+      remark: '删除分类',
+      ip
+    });
+  });
+
+  return { categoryId, deleted: true };
+}
+
 // ---------------- 标签 ----------------
 
 export async function listTags(scope = '') {

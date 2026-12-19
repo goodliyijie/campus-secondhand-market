@@ -14,7 +14,27 @@ export const getItem = (id) => http.get(`/items/${id}`).then(unwrap);
 export const createItem = (payload) => http.post('/items', payload).then(unwrap);
 export const updateItem = (id, payload) => http.put(`/items/${id}`, payload).then(unwrap);
 export const changeItemStatus = (id, action) => http.patch(`/items/${id}/status`, { action }).then(unwrap);
+export const deleteItem = (id) => http.delete(`/items/${id}`).then(unwrap);
 export const listMyItems = (params) => http.get('/me/items', { params }).then(unwrap);
+
+// ---------------- 图片上传 ----------------
+export const IMAGE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+export const IMAGE_MAX_BYTES = 4 * 1024 * 1024;
+
+function readAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('读取图片失败，请重试'));
+    reader.readAsDataURL(file);
+  });
+}
+
+/** 选图 → 校验后的 dataURL → 后端落盘，返回 /uploads/... 地址 */
+export async function uploadImage(file) {
+  const dataUrl = await readAsDataUrl(file);
+  return http.post('/upload/image', { dataUrl, filename: file.name }).then(unwrap);
+}
 
 // ---------------- 审核（审核员 / 管理员） ----------------
 export const listAuditQueue = (params) => http.get('/admin/items', { params }).then(unwrap);

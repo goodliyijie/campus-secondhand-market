@@ -1,12 +1,12 @@
 /* ------------------------------------------------------------
    「楼里清」全局样式
-   主色：深墨绿（宿舍楼、旧物的沉稳感）；点缀：琥珀
+   主色：明亮墨绿（宿舍楼、旧物的沉稳感）；点缀：琥珀
    避免紫/靛蓝系，保持校园与二手交易的朴素气质
    ------------------------------------------------------------ */
 :root {
-  --lq-primary: #1f6f5c;
-  --lq-primary-dark: #175445;
-  --lq-primary-soft: #e7f0ec;
+  --lq-primary: #2f9e84;
+  --lq-primary-dark: #267f6c;
+  --lq-primary-soft: #e8f5f0;
   --lq-ink: #1d2b26;
   --lq-ink-2: #55645e;
   --lq-line: #e2e5e0;
@@ -16,13 +16,13 @@
   --lq-danger: #c0473b;
   --lq-radius: 14px;
 
-  --el-color-primary: #1f6f5c;
-  --el-color-primary-light-3: #4f8d7c;
-  --el-color-primary-light-5: #7fae9f;
-  --el-color-primary-light-7: #aecdc3;
-  --el-color-primary-light-8: #c9dcd6;
-  --el-color-primary-light-9: #e7f0ec;
-  --el-color-primary-dark-2: #175445;
+  --el-color-primary: #2f9e84;
+  --el-color-primary-light-3: #59b39d;
+  --el-color-primary-light-5: #87c8b8;
+  --el-color-primary-light-7: #b5ddd3;
+  --el-color-primary-light-8: #cde9e2;
+  --el-color-primary-light-9: #e8f5f0;
+  --el-color-primary-dark-2: #267f6c;
   --el-border-radius-base: 10px;
   --el-font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
 }
@@ -437,7 +437,8 @@ p {
   font-weight: 650;
 }
 
-.panel-title span {
+.panel-title > span,
+.panel-title > div > span {
   font-size: 12px;
   color: #8b948d;
 }
@@ -499,7 +500,7 @@ p {
 }
 
 .status-list .tag--done {
-  color: #175445;
+  color: #267f6c;
   background: #dff0e9;
 }
 

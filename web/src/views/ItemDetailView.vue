@@ -98,6 +98,7 @@
                 :disabled="!item.canBook"
                 @click="onBook"
               >{{ item.canBook ? '预约交割' : item.blockReason }}</el-button>
+              <el-button v-if="isOwner" size="large" @click="$router.push('/me/items')">管理商品</el-button>
               <el-button size="large" @click="onFavorite">收藏（F4 实现）</el-button>
             </div>
             <p v-if="item.canBook" class="hint">下单后 15 分钟内完成支付，商品会为你保留</p>
@@ -161,9 +162,11 @@ import BookingDialog from '../components/BookingDialog.vue';
 import ReportDialog from '../components/ReportDialog.vue';
 import { CONDITION_LABELS, SALE_TYPE_LABELS, getItem } from '../api/item.js';
 import { listUserReviews } from '../api/review.js';
+import { useAuthStore } from '../stores/auth.js';
 
 const route = useRoute();
 const router = useRouter();
+const auth = useAuthStore();
 
 const item = ref(null);
 const loading = ref(true);
@@ -188,6 +191,8 @@ const activeLabel = computed(() => {
   if (days === null || days === undefined) return '';
   return days === 0 ? '今天活跃' : `${days} 天前活跃`;
 });
+
+const isOwner = computed(() => !!item.value && item.value.sellerId === auth.user?.id);
 
 async function load() {
   loading.value = true;

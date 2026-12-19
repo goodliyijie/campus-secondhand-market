@@ -6,9 +6,11 @@ const dayKey = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pa
 /** 指标卡（文档 5.6） */
 export async function getSummary() {
   const [todayItems] = await query(
-    `SELECT COUNT(*) AS total FROM item WHERE DATE(created_at) = CURDATE()`
+    `SELECT COUNT(*) AS total FROM item WHERE deleted_at IS NULL AND DATE(created_at) = CURDATE()`
   );
-  const [pendingItems] = await query(`SELECT COUNT(*) AS total FROM item WHERE status = 'pending'`);
+  const [pendingItems] = await query(
+    `SELECT COUNT(*) AS total FROM item WHERE deleted_at IS NULL AND status = 'pending'`
+  );
   const [activeOrders] = await query(
     `SELECT COUNT(*) AS total FROM trade_order WHERE status IN ('paid','confirmed','delivered')`
   );
@@ -97,17 +99,22 @@ export async function getDeliveryStats() {
 
 /** 货架治理：状态分布、寄存商品、僵尸商品 */
 export async function getShelfStats() {
-  const byStatus = await query(`SELECT status, COUNT(*) AS total FROM item GROUP BY status`);
+  const byStatus = await query(
+    `SELECT status, COUNT(*) AS total FROM item WHERE deleted_at IS NULL GROUP BY status`
+  );
   const [stored] = await query(
-    `SELECT COUNT(*) AS total FROM item WHERE status = 'on_sale' AND storage_location_id IS NOT NULL`
+    `SELECT COUNT(*) AS total FROM item
+      WHERE deleted_at IS NULL AND status = 'on_sale' AND storage_location_id IS NOT NULL`
   );
   const [zombie] = await query(
     `SELECT COUNT(*) AS total
        FROM item i JOIN user u ON u.id = i.seller_id
-      WHERE i.status = 'on_sale'
+      WHERE i.deleted_at IS NULL AND i.status = 'on_sale'
         AND (u.last_active_at IS NULL OR u.last_active_at < DATE_SUB(NOW(), INTERVAL 14 DAY))`
   );
-  const [reserved] = await query(`SELECT COUNT(*) AS total FROM item WHERE status = 'reserved'`);
+  const [reserved] = await query(
+    `SELECT COUNT(*) AS total FROM item WHERE deleted_at IS NULL AND status = 'reserved'`
+  );
 
   const total = byStatus.reduce((sum, row) => sum + Number(row.total), 0);
   return {

@@ -6,7 +6,10 @@
 import 'dotenv/config';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import mysql from 'mysql2/promise';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const conn = await mysql.createConnection({
   host: process.env.DB_HOST,
@@ -20,7 +23,7 @@ const conn = await mysql.createConnection({
 const MARK = '【演示】';
 
 // ---------- 1. 生成占位图（SVG，无需图片库） ----------
-const uploadDir = path.resolve(process.cwd(), '..', 'web', 'public', 'uploads');
+const uploadDir = path.resolve(__dirname, '..', 'uploads');
 fs.mkdirSync(uploadDir, { recursive: true });
 
 const images = [

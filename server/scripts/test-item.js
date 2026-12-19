@@ -90,7 +90,7 @@ async function main() {
       price: 25.5,
       originalPrice: 59,
       conditionLevel: 'like_new',
-      images: ['/uploads/demo-1.jpg'],
+      images: ['/uploads/demo-book.svg'],
       building: '东区6号楼',
       deliveryMode: ['pickup'],
       meetSlots: [],
@@ -127,7 +127,7 @@ async function main() {
   check('上架后出现在公开列表', list.status === 200 && !!found, `total=${list.body.data?.total}`);
   check(
     '列表带卖家信用与图片',
-    !!found && found.cover === '/uploads/demo-1.jpg' && typeof found.seller?.creditScore === 'number'
+    !!found && found.cover === '/uploads/demo-book.svg' && typeof found.seller?.creditScore === 'number'
   );
 
   const detail = await api(`/items/${itemId}`, { token: stuToken });
@@ -146,13 +146,22 @@ async function main() {
   const forbid = await api(`/admin/items/${itemId}/audit`, { method: 'PATCH', token: stuToken, body: { action: 'approve' } });
   check('学生调审核接口 → 403', forbid.status === 403, JSON.stringify(forbid.body).slice(0, 120));
 
-  // 清理：驳回后置为 offline，避免影响首页演示数据
+  // 清理：驳回后由卖家软删除，同时验证删除接口和删除后的可见性
   await api(`/admin/items/${itemId}/audit`, {
     method: 'PATCH',
     token: auditorToken,
     body: { action: 'reject', reason: '自测数据清理' }
   });
-  await db.query("UPDATE item SET status = 'offline' WHERE id = ?", [itemId]);
+  const removed = await api(`/items/${itemId}`, { method: 'DELETE', token: stuToken });
+  check('卖家删除商品 → deleted', removed.status === 200 && removed.body.data?.deleted === true, JSON.stringify(removed.body));
+
+  const detailAfterDelete = await api(`/items/${itemId}`, { token: stuToken });
+  check('删除后详情 → 404', detailAfterDelete.status === 404, JSON.stringify(detailAfterDelete.body));
+  const mineAfterDelete = await api('/me/items', { token: stuToken });
+  check(
+    '删除后不出现在我的发布',
+    mineAfterDelete.status === 200 && !(mineAfterDelete.body.data?.list || []).some((i) => i.id === itemId)
+  );
 
   await db.end();
   console.log(`\n结果：pass ${pass} / fail ${fail}`);

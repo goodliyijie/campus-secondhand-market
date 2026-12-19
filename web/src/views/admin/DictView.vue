@@ -53,11 +53,14 @@
               <span :class="row.status === 'active' ? 'ok' : 'off'">{{ row.status === 'active' ? '启用' : '停用' }}</span>
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="180" fixed="right">
+          <el-table-column label="操作" width="250" fixed="right">
             <template #default="{ row }">
               <el-button size="small" @click="openEdit(row)">编辑</el-button>
               <el-button size="small" :disabled="row.isSystem" @click="toggle(row)">
                 {{ row.status === 'active' ? '停用' : '启用' }}
+              </el-button>
+              <el-button size="small" type="danger" plain :disabled="row.isSystem" @click="removeCategory(row)">
+                删除
               </el-button>
             </template>
           </el-table-column>
@@ -179,6 +182,7 @@ import {
   createDictCategory,
   createDictLocation,
   createDictTag,
+  deleteDictCategory,
   listDictCategories,
   listDictLocations,
   listDictTags,
@@ -297,6 +301,29 @@ async function save() {
     dialogError.value = e?.message || '保存失败';
   } finally {
     saving.value = false;
+  }
+}
+
+async function removeCategory(row) {
+  try {
+    await ElMessageBox.confirm(
+      `确认删除分类「${row.name}」？该分类下不能有子分类或商品。`,
+      '删除分类',
+      {
+        confirmButtonText: '删除',
+        confirmButtonClass: 'el-button--danger',
+        type: 'warning'
+      }
+    );
+  } catch {
+    return;
+  }
+  try {
+    await deleteDictCategory(row.id);
+    ElMessage.success('分类已删除');
+    load();
+  } catch (e) {
+    ElMessage.error(e?.message || '删除失败');
   }
 }
 

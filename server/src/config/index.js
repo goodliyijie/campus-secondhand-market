@@ -1,4 +1,8 @@
 import 'dotenv/config';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const num = (value, fallback) => {
   const parsed = Number(value);
@@ -9,6 +13,9 @@ export const config = {
   env: process.env.NODE_ENV || 'development',
   port: num(process.env.PORT, 3000),
   apiPrefix: '/api',
+  // 商品图片上传目录：server/uploads，由 Express 以 /uploads 静态托管
+  uploadsDir: path.resolve(__dirname, '../../uploads'),
+  uploadMaxBytes: 4 * 1024 * 1024,
   db: {
     host: process.env.DB_HOST || '127.0.0.1',
     port: num(process.env.DB_PORT, 3306),

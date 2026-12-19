@@ -27,7 +27,7 @@ const routes = [
     meta: { title: '商品详情', requiresAuth: true }
   },
   {
-    path: '/publish',
+    path: '/publish/:id?',
     name: 'publish',
     component: () => import('../views/PublishView.vue'),
     meta: { title: '发布闲置', requiresAuth: true }
@@ -43,6 +43,12 @@ const routes = [
     name: 'order-detail',
     component: () => import('../views/OrderDetailView.vue'),
     meta: { title: '订单详情', requiresAuth: true }
+  },
+  {
+    path: '/me/items',
+    name: 'my-items',
+    component: () => import('../views/MyItemsView.vue'),
+    meta: { title: '我的发布', requiresAuth: true }
   },
   {
     path: '/me/orders',

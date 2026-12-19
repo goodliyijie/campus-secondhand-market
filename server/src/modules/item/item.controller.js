@@ -67,6 +67,17 @@ export async function changeStatus(req, res, next) {
   }
 }
 
+export async function remove(req, res, next) {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) throw new AppError(400, 1006, '商品 id 不合法');
+    const data = await itemService.deleteItem(req.user.id, id);
+    return ok(res, data, '商品已删除');
+  } catch (error) {
+    next(error);
+  }
+}
+
 export async function myItems(req, res, next) {
   try {
     const status = String(req.query.status || 'all');

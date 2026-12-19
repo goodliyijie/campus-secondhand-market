@@ -11,6 +11,11 @@ export default defineConfig({
       '/api': {
         target: 'http://127.0.0.1:3000',
         changeOrigin: true
+      },
+      // 后端托管的商品图片；上传成功后返回 /uploads/...
+      '/uploads': {
+        target: 'http://127.0.0.1:3000',
+        changeOrigin: true
       }
     }
   }

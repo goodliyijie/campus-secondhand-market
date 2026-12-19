@@ -54,6 +54,19 @@ adminDictRouter.patch('/categories/:id', async (req, res, next) => {
   }
 });
 
+adminDictRouter.delete('/categories/:id', async (req, res, next) => {
+  try {
+    const data = await service.deleteCategory({
+      adminId: req.user.id,
+      categoryId: parseId(req.params.id, '分类 id'),
+      ip: req.ip
+    });
+    return ok(res, data, '分类已删除');
+  } catch (error) {
+    next(error);
+  }
+});
+
 // ---------------- 标签 ----------------
 adminDictRouter.get('/tags', async (req, res, next) => {
   try {

@@ -30,6 +30,7 @@ function toItem(row, extra = {}) {
     status: row.status,
     rejectReason: row.reject_reason || null,
     offlineReason: row.offline_reason || null,
+    deletedAt: row.deleted_at || null,
     viewCount: row.view_count,
     favoriteCount: row.favorite_count,
     createdAt: row.created_at,
@@ -113,7 +114,7 @@ const EDITABLE_STATUS = ['pending', 'on_sale', 'offline', 'rejected'];
 /** 编辑：本人 + 允许的状态；改完回到 pending 重新审核 */
 export async function updateItem(userId, itemId, payload) {
   const row = await queryOne('SELECT * FROM item WHERE id = ?', [itemId]);
-  if (!row) throw new AppError(404, CODES.ITEM_NOT_FOUND, '商品不存在');
+  if (!row || row.deleted_at) throw new AppError(404, CODES.ITEM_NOT_FOUND, '商品不存在或已删除');
   if (row.seller_id !== userId) throw new AppError(403, CODES.ITEM_FORBIDDEN, '只能修改自己发布的商品');
   if (!EDITABLE_STATUS.includes(row.status)) {
     throw new AppError(409, CODES.ITEM_STATUS_CONFLICT, '当前状态不允许修改', { status: row.status });
@@ -171,8 +172,8 @@ export async function updateItem(userId, itemId, payload) {
 
 /** 下架 / 重新上架（文档 3.2.5：有在途订单禁止下架） */
 export async function changeStatus(userId, itemId, action) {
-  const row = await queryOne('SELECT id, seller_id, status FROM item WHERE id = ?', [itemId]);
-  if (!row) throw new AppError(404, CODES.ITEM_NOT_FOUND, '商品不存在');
+  const row = await queryOne('SELECT id, seller_id, status, deleted_at FROM item WHERE id = ?', [itemId]);
+  if (!row || row.deleted_at) throw new AppError(404, CODES.ITEM_NOT_FOUND, '商品不存在或已删除');
   if (row.seller_id !== userId) throw new AppError(403, CODES.ITEM_FORBIDDEN, '只能操作自己发布的商品');
 
   if (action === 'offline') {
@@ -208,6 +209,50 @@ export async function changeStatus(userId, itemId, action) {
   throw new AppError(400, CODES.INVALID_PARAMS, 'action 只能是 offline 或 relist');
 }
 
+/**
+ * 卖家删除商品：软删除，保留订单和审计引用。
+ * 有在途订单（含已被预订）时禁止删除；删除后公开列表、详情、审核队列均不再展示。
+ */
+export async function deleteItem(userId, itemId) {
+  return withTransaction(async (conn) => {
+    const [rows] = await conn.query(
+      'SELECT id, seller_id, status, deleted_at FROM item WHERE id = ? FOR UPDATE',
+      [itemId]
+    );
+    const row = rows[0];
+    if (!row || row.deleted_at) {
+      throw new AppError(404, CODES.ITEM_NOT_FOUND, '商品不存在或已删除');
+    }
+    if (row.seller_id !== userId) {
+      throw new AppError(403, CODES.ITEM_FORBIDDEN, '只能删除自己发布的商品');
+    }
+    if (row.status === 'reserved') {
+      throw new AppError(409, CODES.ITEM_HAS_ORDER, '该商品已被预订，暂不能删除');
+    }
+
+    const [activeOrders] = await conn.query(
+      `SELECT id FROM trade_order
+        WHERE item_id = ? AND status IN ('unpaid','paid','confirmed','delivered') LIMIT 1`,
+      [itemId]
+    );
+    if (activeOrders.length) {
+      throw new AppError(409, CODES.ITEM_HAS_ORDER, '该商品有进行中的订单，暂不能删除');
+    }
+
+    if (row.status === 'on_sale') {
+      await conn.query(
+        `UPDATE item SET deleted_at = NOW(), status = 'offline', offline_reason = 'manual' WHERE id = ?`,
+        [itemId]
+      );
+    } else {
+      await conn.query('UPDATE item SET deleted_at = NOW() WHERE id = ?', [itemId]);
+    }
+    // 删除商品后清掉收藏关系，避免隐藏商品继续出现在收藏数据里
+    await conn.query('DELETE FROM favorite WHERE item_id = ?', [itemId]);
+    return { itemId, deleted: true };
+  });
+}
+
 /** 详情：浏览数 +1，返回卖家摘要与能否预约 */
 export async function getItemDetail(itemId, viewer = null) {
   const row = await queryOne(
@@ -219,7 +264,7 @@ export async function getItemDetail(itemId, viewer = null) {
        FROM item i
        JOIN category c ON c.id = i.category_id
        JOIN user u ON u.id = i.seller_id
-      WHERE i.id = ?`,
+      WHERE i.id = ? AND i.deleted_at IS NULL`,
     [itemId]
   );
   if (!row) throw new AppError(404, CODES.ITEM_NOT_FOUND, '商品不存在或已删除');
@@ -273,7 +318,7 @@ function maskStudentNo(studentNo) {
 
 /** 列表：只返回在售，支持筛选与三种排序（文档 3.3 / 5.4） */
 export async function listItems(params, viewer = null) {
-  const where = [`i.status = 'on_sale'`];
+  const where = [`i.status = 'on_sale'`, 'i.deleted_at IS NULL'];
   const args = [];
 
   if (params.keyword) {
@@ -379,7 +424,7 @@ export async function listItems(params, viewer = null) {
 
 /** 我发布的（含各状态） */
 export async function listMyItems(userId, { status = 'all', page = 1, pageSize = PAGE_MAX } = {}) {
-  const where = ['i.seller_id = ?'];
+  const where = ['i.seller_id = ?', 'i.deleted_at IS NULL'];
   const args = [userId];
   if (status && status !== 'all') {
     where.push('i.status = ?');
@@ -401,7 +446,7 @@ export async function listMyItems(userId, { status = 'all', page = 1, pageSize =
 
 /** 审核队列 / 后台商品检索：status='all' 时返回全状态（文档 3.2 R2 回避仍生效） */
 export async function listForAudit(auditorId, { status = 'pending', keyword = '', page = 1, pageSize = 20 } = {}) {
-  const where = ['i.seller_id <> ?'];
+  const where = ['i.seller_id <> ?', 'i.deleted_at IS NULL'];
   const args = [auditorId];
 
   if (status && status !== 'all') {
@@ -429,7 +474,7 @@ export async function listForAudit(auditorId, { status = 'pending', keyword = ''
 
   // 自己发布的待审商品会被回避规则挡掉，单独计数供前端提示
   const [{ total: selfPending }] = await query(
-    `SELECT COUNT(*) AS total FROM item WHERE status = 'pending' AND seller_id = ?`,
+    `SELECT COUNT(*) AS total FROM item WHERE status = 'pending' AND seller_id = ? AND deleted_at IS NULL`,
     [auditorId]
   );
 
@@ -446,8 +491,8 @@ export async function listForAudit(auditorId, { status = 'pending', keyword = ''
 
 /** 审核：通过 / 驳回（驳回必填理由） */
 export async function auditItem(auditorId, itemId, { action, reason }) {
-  const row = await queryOne('SELECT id, status, seller_id FROM item WHERE id = ?', [itemId]);
-  if (!row) throw new AppError(404, CODES.ITEM_NOT_FOUND, '商品不存在');
+  const row = await queryOne('SELECT id, status, seller_id, deleted_at FROM item WHERE id = ?', [itemId]);
+  if (!row || row.deleted_at) throw new AppError(404, CODES.ITEM_NOT_FOUND, '商品不存在或已删除');
   if (row.seller_id === auditorId) {
     throw new AppError(403, CODES.ITEM_FORBIDDEN, '不能审核自己发布的商品');
   }

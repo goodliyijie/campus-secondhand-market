@@ -10,6 +10,7 @@
 
     <nav class="app-nav">
       <router-link to="/">逛闲置</router-link>
+      <router-link to="/me/items">我的发布</router-link>
       <router-link to="/me/orders">我的订单</router-link>
       <router-link to="/me/credit">我的信用</router-link>
       <router-link v-if="canAudit" to="/admin/items">商品审核</router-link>

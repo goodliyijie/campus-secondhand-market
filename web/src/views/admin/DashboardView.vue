@@ -49,13 +49,13 @@
             <svg :viewBox="`0 0 ${chart.w} ${chart.h}`" preserveAspectRatio="none" class="line-svg">
               <defs>
                 <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1f6f5c" stop-opacity="0.28" />
-                  <stop offset="100%" stop-color="#1f6f5c" stop-opacity="0" />
+                  <stop offset="0%" stop-color="#2f9e84" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#2f9e84" stop-opacity="0" />
                 </linearGradient>
               </defs>
               <path :d="chart.areaPath" fill="url(#area)" />
-              <path :d="chart.path" fill="none" stroke="#1f6f5c" stroke-width="2" />
-              <circle v-for="(p, i) in chart.points" :key="i" :cx="p.x" :cy="p.y" r="2.5" fill="#1f6f5c">
+              <path :d="chart.path" fill="none" stroke="#2f9e84" stroke-width="2" />
+              <circle v-for="(p, i) in chart.points" :key="i" :cx="p.x" :cy="p.y" r="2.5" fill="#2f9e84">
                 <title>{{ p.date }}：¥{{ p.amount.toFixed(2) }} / {{ p.orders }} 单</title>
               </circle>
             </svg>

@@ -9,6 +9,9 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "init-db": "node scripts/init-db.js",
+    "migrate": "node scripts/migrate.js",
+    "seed-demo": "node scripts/seed-demo.js",
+    "seed:demo100": "node scripts/seed-demo-100.js",
     "test:auth": "node --test tests/"
   },
   "dependencies": {

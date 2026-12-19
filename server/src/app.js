@@ -7,6 +7,7 @@ import { notFound, errorHandler } from './middleware/error.js';
 import { ok } from './utils/response.js';
 import { queryOne } from './db/pool.js';
 import authRoutes from './modules/auth/auth.routes.js';
+import uploadRoutes from './modules/upload/upload.routes.js';
 import itemRoutes, { meItemRouter, adminItemRouter } from './modules/item/item.routes.js';
 import orderRoutes, { meOrderRouter, payRouter } from './modules/order/order.routes.js';
 import { orderReviewRouter, userReviewRouter, creditRouter } from './modules/review/review.routes.js';
@@ -29,11 +30,17 @@ export function createApp() {
       credentials: true
     })
   );
-  app.use(express.json({ limit: '1mb' }));
-  app.use(express.urlencoded({ extended: false }));
   app.use(cookieParser());
   app.use(traceMiddleware);
   app.use(requestLogger);
+
+  // 上传图片由后端托管；开发环境下 Vite 将 /uploads 代理到本服务
+  app.use('/uploads', express.static(config.uploadsDir, { maxAge: '7d' }));
+  // 上传接口单独使用更大的 JSON 限额，且必须在全局 1mb 解析器之前挂载
+  app.use(`${config.apiPrefix}/upload`, uploadRoutes);
+
+  app.use(express.json({ limit: '1mb' }));
+  app.use(express.urlencoded({ extended: false }));
 
   app.get(`${config.apiPrefix}/health`, async (req, res, next) => {
     try {

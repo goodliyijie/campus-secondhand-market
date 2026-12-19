@@ -1,7 +1,7 @@
 /**
  * 一键初始化数据库
  *   npm run init-db -- --reset   重建全部表（会丢数据，仅开发环境用）
- *   npm run init-db              只补字典、管理员与演示学生账号
+ *   npm run init-db              全新库自动建表；已有库保留数据，只补字典和管理员
  *
  * 依次执行 schema.sql / seed.sql / admin_account.sql，再用 bcrypt 生成演示学生。
  */
@@ -57,11 +57,18 @@ async function main() {
       await runSqlFile(conn, 'schema.sql');
       await runSqlFile(conn, 'seed.sql');
     } else {
-      console.log('未加 --reset：只补数据，不改表结构');
+      console.log('未加 --reset：保留已有数据，补齐缺失的表结构和字典');
       await conn.query(
         'CREATE DATABASE IF NOT EXISTS `loulqing` DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_unicode_ci'
       );
       await conn.query('USE `loulqing`');
+      const [tables] = await conn.query("SHOW TABLES LIKE 'user'");
+      if (!tables.length) {
+        console.log('未检测到表结构，自动执行 schema.sql');
+        await runSqlFile(conn, 'schema.sql');
+      } else {
+        console.log('检测到已有表结构，跳过 schema.sql');
+      }
       await runSqlFile(conn, 'seed.sql');
     }
 

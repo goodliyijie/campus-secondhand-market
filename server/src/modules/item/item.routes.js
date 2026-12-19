@@ -8,6 +8,7 @@ router.get('/', optionalAuth, controller.list);
 router.get('/:id', optionalAuth, controller.detail);
 router.post('/', requireAuth, controller.create);
 router.put('/:id', requireAuth, controller.update);
+router.delete('/:id', requireAuth, controller.remove);
 router.patch('/:id/status', requireAuth, controller.changeStatus);
 
 export default router;
