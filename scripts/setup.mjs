@@ -51,5 +51,6 @@ if (!existsSync(path.join(webDir, 'node_modules'))) {
 run(serverDir, ['run', 'init-db']);
 run(serverDir, ['run', 'migrate']);
 run(serverDir, ['run', 'seed-demo']);
+run(serverDir, ['run', 'seed:demo100']);
 
 console.log('\n初始化完成。下一步执行：npm run dev');

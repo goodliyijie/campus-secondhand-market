@@ -29,13 +29,15 @@ npm run dev
 - 后端：<http://localhost:3000/api>
 - 健康检查：<http://localhost:3000/api/health>
 
-如果本机 MySQL 不是默认的 `root/root`，请先编辑 `server/.env` 中的 `DB_PASSWORD` 等字段，再执行 `npm run setup`。`npm run setup` 会自动完成：
+Windows 也可以直接双击根目录的 `启动项目.bat`：它会检查本机 MySQL，缺少依赖或 `.env` 时自动执行 `npm run setup`，然后启动前后端并打开登录页。学校电脑没有 `D:\启动MySQL.bat` 时，请先确认本机 MySQL 服务已经启动，再运行这个批处理或直接执行 `npm run dev`。
+
+如果本机 MySQL 的 root 账号设置了密码，请先把密码填到 `server/.env` 的 `DB_PASSWORD`（当前示例默认为空密码），再执行 `npm run setup`。`npm run setup` 会自动完成：
 
 1. 缺少 `server/.env` 时从 `.env.example` 复制；
 2. 缺少依赖时分别在 `server/`、`web/` 执行 `npm install`；
 3. 执行 `init-db`（全新库自动建表，已有库保留数据）；
 4. 执行 `migrate`（为已有库补齐新增列/索引）；
-5. 执行 `seed-demo`（写入 4 条演示商品和演示图片）。
+5. 执行 `seed-demo`（写入 4 条基础演示商品）和 `seed:demo100`（写入 100 件批量演示数据）。
 
 ### 手动启动（可选）
 
@@ -46,6 +48,7 @@ copy .env.example .env
 npm run init-db -- --reset
 npm run migrate
 npm run seed-demo
+npm run seed:demo100
 npm start
 ```
 
@@ -69,7 +72,7 @@ npm run dev
 
 ## 100 件批量演示数据
 
-用于答辩演示，一次生成覆盖所有页面的数据：
+用于答辩演示，一次生成覆盖所有页面的数据。`npm run setup` 已经会自动执行该脚本；如果数据库已经初始化、只想单独重建这一批数据，也可以手动执行：
 
 ```bash
 npm run seed:demo100
@@ -170,7 +173,7 @@ PORT=3000
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=root
-DB_PASSWORD=root
+DB_PASSWORD=
 DB_NAME=loulqing
 
 JWT_ACCESS_SECRET=change-me

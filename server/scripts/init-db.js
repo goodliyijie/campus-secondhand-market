@@ -3,7 +3,7 @@
  *   npm run init-db -- --reset   重建全部表（会丢数据，仅开发环境用）
  *   npm run init-db              全新库自动建表；已有库保留数据，只补字典和管理员
  *
- * 依次执行 schema.sql / seed.sql / admin_account.sql，再用 bcrypt 生成演示学生。
+ * 依次执行 schema.sql / seed.sql / admin_account.sql，再用 bcrypt 生成演示学生与审核员。
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -26,6 +26,12 @@ const DEMO_STUDENTS = [
     password: 'student@123'
   }
 ];
+
+const DEMO_AUDITOR = {
+  studentNo: '20261209999',
+  realName: '测试审核员',
+  password: 'auditor@12345'
+};
 
 /** 注册演示用的名单（学生账号本身不预建，便于验证注册闸门） */
 const DEMO_ROSTER = [
@@ -74,7 +80,7 @@ async function main() {
 
     await runSqlFile(conn, 'admin_account.sql');
 
-    console.log('写入演示名单与演示学生');
+    console.log('写入演示名单、演示学生与审核员');
     for (const row of DEMO_ROSTER) {
       await conn.query(
         `INSERT IGNORE INTO student_roster
@@ -111,6 +117,18 @@ async function main() {
       );
     }
 
+    const auditorHash = await bcrypt.hash(DEMO_AUDITOR.password, 10);
+    await conn.query(
+      `INSERT INTO user
+         (student_no, password_hash, must_change_password, real_name, nickname, role, status, credit_score)
+       VALUES (?, ?, 0, ?, ?, 'auditor', 'active', 100)
+       ON DUPLICATE KEY UPDATE
+         password_hash = VALUES(password_hash), real_name = VALUES(real_name),
+         nickname = VALUES(nickname), role = 'auditor', status = 'active',
+         must_change_password = 0`,
+      [DEMO_AUDITOR.studentNo, auditorHash, DEMO_AUDITOR.realName, DEMO_AUDITOR.realName]
+    );
+
     const [users] = await conn.query(
       'SELECT student_no, real_name, role, status, must_change_password FROM user ORDER BY id'
     );
@@ -121,6 +139,7 @@ async function main() {
       );
     }
     console.log('\n管理员 20261201041 / admin@12345（首次登录强制改密）');
+    console.log('审核员 20261209999 / auditor@12345');
     console.log('演示学生 20261201001 / student@123');
   } finally {
     await conn.end();

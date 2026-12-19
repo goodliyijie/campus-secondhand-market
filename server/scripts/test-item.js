@@ -12,7 +12,7 @@ const BASE = process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
 const API = `${BASE}/api`;
 
 const STUDENT = { studentNo: '20261201001', password: 'student@123' };
-const AUDITOR = { studentNo: '20261209999', password: 'Test@12345' };
+const AUDITOR = { studentNo: '20261209999', password: 'auditor@12345' };
 
 const db = await mysql.createConnection({
   host: process.env.DB_HOST,

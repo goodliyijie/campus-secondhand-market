@@ -10,7 +10,7 @@ const API = `${BASE}/api`;
 
 const SELLER = { studentNo: '20261201001', password: 'student@123' };
 const BUYER = { studentNo: '20261201003', password: 'Test@12345' };
-const AUDITOR = { studentNo: '20261209999', password: 'Test@12345' };
+const AUDITOR = { studentNo: '20261209999', password: 'auditor@12345' };
 
 const db = await mysql.createConnection({
   host: process.env.DB_HOST,
