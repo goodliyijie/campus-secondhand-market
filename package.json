@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "楼里清 · 校园二手交易平台（一键初始化与前后端一键启动）",
+  "_aiGenerated": "根级 package.json 与 scripts/setup.mjs、scripts/dev.mjs 由 AI 生成；详见 docs/代码分工与AI标注.md。",
   "type": "module",
   "scripts": {
     "setup": "node scripts/setup.mjs",

@@ -1,3 +1,4 @@
+<!-- [AI-GENERATED] “我的发布”导航入口由 AI 生成。 -->
 <template>
   <header class="app-header">
     <div class="brand">
@@ -10,6 +11,7 @@
 
     <nav class="app-nav">
       <router-link to="/">逛闲置</router-link>
+      <!-- [AI-GENERATED] 我的发布导航入口 -->
       <router-link to="/me/items">我的发布</router-link>
       <router-link to="/me/orders">我的订单</router-link>
       <router-link to="/me/credit">我的信用</router-link>

@@ -1,9 +1,11 @@
+/* [AI-GENERATED] 主色调亮、Element Plus 主色变量和修复 .panel-title span 误伤按钮文字由 AI 生成。 */
 /* ------------------------------------------------------------
    「楼里清」全局样式
    主色：明亮墨绿（宿舍楼、旧物的沉稳感）；点缀：琥珀
    避免紫/靛蓝系，保持校园与二手交易的朴素气质
    ------------------------------------------------------------ */
 :root {
+  /* [AI-GENERATED] 主色由偏暗墨绿调亮为明亮墨绿 */
   --lq-primary: #2f9e84;
   --lq-primary-dark: #267f6c;
   --lq-primary-soft: #e8f5f0;
@@ -16,6 +18,7 @@
   --lq-danger: #c0473b;
   --lq-radius: 14px;
 
+  /* [AI-GENERATED] Element Plus 主色阶梯同步调亮 */
   --el-color-primary: #2f9e84;
   --el-color-primary-light-3: #59b39d;
   --el-color-primary-light-5: #87c8b8;
@@ -437,6 +440,7 @@ p {
   font-weight: 650;
 }
 
+/* [AI-GENERATED] 限定为标题说明文字，避免误伤按钮内 span */
 .panel-title > span,
 .panel-title > div > span {
   font-size: 12px;

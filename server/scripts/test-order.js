@@ -1,3 +1,4 @@
+// [AI-GENERATED] 审核员测试密码统一为 auditor@12345 由 AI 修改。
 /**
  * 订单模块自测（F4）：下单锁单 → 支付 → 回调幂等 → 详情 → 取消 → 超时关闭
  * 用法：node scripts/test-order.js

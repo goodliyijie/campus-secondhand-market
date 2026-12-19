@@ -1,4 +1,6 @@
 /**
+ * [AI-GENERATED] 本文件由 AI 生成，负责同时启动后端和前端开发服务。
+ *
  * 一键启动：同时启动 Express 后端和 Vite 前端。
  * 用法：npm run dev
  */

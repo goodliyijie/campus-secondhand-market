@@ -1,3 +1,4 @@
+// [AI-GENERATED] DELETE /items/:id 路由由 AI 生成。
 import { Router } from 'express';
 import { requireAuth, requireRole, optionalAuth } from '../../middleware/auth.js';
 import * as controller from './item.controller.js';
@@ -8,6 +9,7 @@ router.get('/', optionalAuth, controller.list);
 router.get('/:id', optionalAuth, controller.detail);
 router.post('/', requireAuth, controller.create);
 router.put('/:id', requireAuth, controller.update);
+// [AI-GENERATED] 商品软删除接口
 router.delete('/:id', requireAuth, controller.remove);
 router.patch('/:id/status', requireAuth, controller.changeStatus);
 

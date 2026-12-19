@@ -1,3 +1,4 @@
+// [AI-GENERATED] 图片上传静态托管、上传路由挂载和请求体解析顺序由 AI 生成。
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -34,6 +35,7 @@ export function createApp() {
   app.use(traceMiddleware);
   app.use(requestLogger);
 
+  // [AI-GENERATED] 图片上传静态托管与上传路由挂载
   // 上传图片由后端托管；开发环境下 Vite 将 /uploads 代理到本服务
   app.use('/uploads', express.static(config.uploadsDir, { maxAge: '7d' }));
   // 上传接口单独使用更大的 JSON 限额，且必须在全局 1mb 解析器之前挂载

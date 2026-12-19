@@ -1,3 +1,4 @@
+// [AI-GENERATED] 审核员测试密码统一为 auditor@12345 由 AI 修改。
 /**
  * 举报自测（F8）：提交 → 重复拦截 → 队列 → 处置 → 商品下架 + 信用 −10
  * 用法：node scripts/test-report.js

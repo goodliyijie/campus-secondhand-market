@@ -1,3 +1,4 @@
+// [AI-GENERATED] item.deleted_at 与索引迁移由 AI 生成。
 /**
  * 轻量迁移：为已有数据库补齐新增列/索引（幂等，可重复执行）
  * 用法：node scripts/migrate.js
@@ -30,6 +31,7 @@ const MIGRATIONS = [
     check: `SHOW COLUMNS FROM trade_order LIKE 'trade_code_locked_until'`,
     apply: `ALTER TABLE trade_order ADD COLUMN trade_code_locked_until DATETIME NULL AFTER trade_code_attempts`
   },
+  // [AI-GENERATED] 商品软删除字段与索引迁移
   {
     name: 'item.deleted_at（商品软删除）',
     check: `SHOW COLUMNS FROM item LIKE 'deleted_at'`,

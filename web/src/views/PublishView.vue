@@ -1,3 +1,4 @@
+<!-- [AI-GENERATED] 本页面由 AI 增加图片上传、编辑模式和上传后回显功能，相关块已标注。 -->
 <template>
   <div class="app-shell">
     <AppHeader />
@@ -5,6 +6,7 @@
     <main class="app-main">
       <section class="panel">
         <div class="panel-title">
+          <!-- [AI-GENERATED] 编辑/发布双模式标题 -->
           <h2>{{ isEdit ? '编辑闲置' : '发布闲置' }}</h2>
           <span>{{ isEdit ? '修改保存后重新进入待审核' : '提交后进入待审核，审核通过才会上架' }}</span>
         </div>
@@ -60,6 +62,7 @@
                 <img :src="url" :alt="`图 ${idx + 1}`" />
                 <button type="button" class="remove" @click="removeImage(idx)">×</button>
               </div>
+              <!-- [AI-GENERATED] 图片上传与回显 -->
               <div v-if="form.images.length < 6" class="image-add">
                 <el-upload
                   :show-file-list="false"
@@ -120,6 +123,7 @@
             />
           </el-form-item>
 
+          <!-- [AI-GENERATED] 发布/编辑提交按钮 -->
           <el-form-item>
             <el-button type="primary" :loading="submitting" @click="submit">
               {{ isEdit ? '保存修改' : '提交审核' }}
@@ -137,6 +141,7 @@ import { computed, onMounted, reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessage } from 'element-plus';
 import AppHeader from '../components/AppHeader.vue';
+// [AI-GENERATED] 上传、编辑和图片校验相关导入
 import {
   CONDITION_LABELS,
   SALE_TYPE_LABELS,
@@ -151,6 +156,7 @@ import {
 } from '../api/item.js';
 import { useAuthStore } from '../stores/auth.js';
 
+// [AI-GENERATED] 编辑模式的路由参数和状态
 const route = useRoute();
 const router = useRouter();
 const auth = useAuthStore();
@@ -205,6 +211,7 @@ function onBulkyChange(checked) {
   }
 }
 
+// [AI-GENERATED] 编辑回填、图片上传和上传后回显逻辑
 function findCategoryPath(nodes, id, trail = []) {
   for (const node of nodes) {
     const next = [...trail, node.id];
@@ -326,6 +333,7 @@ async function submit() {
   if (form.pickup) deliveryMode.push('pickup');
   if (form.meet) deliveryMode.push('meet');
 
+  // [AI-GENERATED] 发布/编辑共用的提交载荷
   const payload = {
     title: form.title.trim(),
     categoryId,
@@ -344,6 +352,7 @@ async function submit() {
 
   submitting.value = true;
   try {
+    // [AI-GENERATED] 编辑模式调用更新接口，发布模式调用创建接口
     const data = isEdit ? await updateItem(editingId, payload) : await createItem(payload);
     ElMessage.success(isEdit ? '已保存，等待重新审核' : '已提交审核，通过后自动上架');
     router.push(isEdit ? '/me/items' : `/items/${data.itemId}`);
@@ -360,6 +369,7 @@ async function submit() {
   }
 }
 
+// [AI-GENERATED] 编辑模式先加载字典再回填商品
 onMounted(async () => {
   await loadDictionary();
   if (isEdit) await loadItem();

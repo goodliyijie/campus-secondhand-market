@@ -1,3 +1,4 @@
+// [AI-GENERATED] 全新库自动建表、审核员演示账号创建和初始化日志由 AI 生成。
 /**
  * 一键初始化数据库
  *   npm run init-db -- --reset   重建全部表（会丢数据，仅开发环境用）
@@ -68,6 +69,7 @@ async function main() {
         'CREATE DATABASE IF NOT EXISTS `loulqing` DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_unicode_ci'
       );
       await conn.query('USE `loulqing`');
+      // [AI-GENERATED] 全新数据库自动建表
       const [tables] = await conn.query("SHOW TABLES LIKE 'user'");
       if (!tables.length) {
         console.log('未检测到表结构，自动执行 schema.sql');
@@ -117,6 +119,7 @@ async function main() {
       );
     }
 
+    // [AI-GENERATED] 自动创建审核员演示账号
     const auditorHash = await bcrypt.hash(DEMO_AUDITOR.password, 10);
     await conn.query(
       `INSERT INTO user

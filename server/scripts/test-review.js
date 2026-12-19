@@ -1,3 +1,4 @@
+// [AI-GENERATED] 审核员测试密码统一为 auditor@12345 由 AI 修改。
 /**
  * 评价与信用自测（F7）：完成→评价→口碑重算→信用流水；取消/爽约扣分
  * 用法：node scripts/test-review.js

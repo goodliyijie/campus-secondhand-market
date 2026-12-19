@@ -1,3 +1,4 @@
+// [AI-GENERATED] 上传目录 uploadsDir、上传大小限制及路径解析由 AI 生成。
 import 'dotenv/config';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +14,7 @@ export const config = {
   env: process.env.NODE_ENV || 'development',
   port: num(process.env.PORT, 3000),
   apiPrefix: '/api',
+  // [AI-GENERATED] 商品图片上传目录与大小限制
   // 商品图片上传目录：server/uploads，由 Express 以 /uploads 静态托管
   uploadsDir: path.resolve(__dirname, '../../uploads'),
   uploadMaxBytes: 4 * 1024 * 1024,

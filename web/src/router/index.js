@@ -1,3 +1,4 @@
+// [AI-GENERATED] /publish/:id? 与 /me/items 路由由 AI 生成。
 import { createRouter, createWebHistory } from 'vue-router';
 import { useAuthStore } from '../stores/auth.js';
 
@@ -26,6 +27,7 @@ const routes = [
     component: () => import('../views/ItemDetailView.vue'),
     meta: { title: '商品详情', requiresAuth: true }
   },
+  // [AI-GENERATED] 发布页同时支持编辑已有商品
   {
     path: '/publish/:id?',
     name: 'publish',
@@ -44,6 +46,7 @@ const routes = [
     component: () => import('../views/OrderDetailView.vue'),
     meta: { title: '订单详情', requiresAuth: true }
   },
+  // [AI-GENERATED] 我的发布页面路由
   {
     path: '/me/items',
     name: 'my-items',

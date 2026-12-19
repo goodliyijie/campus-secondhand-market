@@ -1,3 +1,4 @@
+// [AI-GENERATED] 审核员测试密码统一为 auditor@12345 由 AI 修改。
 /**
  * 履约链路自测（F5）：确认 → 投递 → 买家取码 → 核销完成；另测面交与 48h 超时
  * 用法：node scripts/test-fulfill.js

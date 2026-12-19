@@ -1,3 +1,4 @@
+// [AI-GENERATED] remove 控制器由 AI 生成。
 import { ok } from '../../utils/response.js';
 import { AppError } from '../../utils/errors.js';
 import { validateItemInput, parseListQuery } from './item.validation.js';
@@ -67,6 +68,7 @@ export async function changeStatus(req, res, next) {
   }
 }
 
+// [AI-GENERATED] 商品删除接口
 export async function remove(req, res, next) {
   try {
     const id = Number(req.params.id);

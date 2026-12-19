@@ -1,3 +1,4 @@
+<!-- [AI-GENERATED] 分类删除按钮与删除逻辑由 AI 生成。 -->
 <template>
   <div class="app-shell">
     <AppHeader />
@@ -59,6 +60,7 @@
               <el-button size="small" :disabled="row.isSystem" @click="toggle(row)">
                 {{ row.status === 'active' ? '停用' : '启用' }}
               </el-button>
+              <!-- [AI-GENERATED] 分类删除按钮 -->
               <el-button size="small" type="danger" plain :disabled="row.isSystem" @click="removeCategory(row)">
                 删除
               </el-button>
@@ -304,6 +306,7 @@ async function save() {
   }
 }
 
+// [AI-GENERATED] 分类删除确认与调用
 async function removeCategory(row) {
   try {
     await ElMessageBox.confirm(

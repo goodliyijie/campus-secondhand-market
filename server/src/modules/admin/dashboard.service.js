@@ -1,3 +1,4 @@
+// [AI-GENERATED] 看板统计中排除软删除商品的查询条件由 AI 生成。
 import { query, queryOne } from '../../db/pool.js';
 
 const pad = (n) => String(n).padStart(2, '0');

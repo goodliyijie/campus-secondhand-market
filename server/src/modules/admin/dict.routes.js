@@ -1,3 +1,4 @@
+// [AI-GENERATED] 分类删除路由由 AI 生成。
 import { Router } from 'express';
 import { ok } from '../../utils/response.js';
 import { AppError, CODES } from '../../utils/errors.js';
@@ -54,6 +55,7 @@ adminDictRouter.patch('/categories/:id', async (req, res, next) => {
   }
 });
 
+// [AI-GENERATED] 分类删除接口
 adminDictRouter.delete('/categories/:id', async (req, res, next) => {
   try {
     const data = await service.deleteCategory({

@@ -1,3 +1,4 @@
+<!-- [AI-GENERATED] 图表颜色同步主色由 AI 修改。 -->
 <template>
   <div class="app-shell">
     <AppHeader />
@@ -45,6 +46,7 @@
             <span>实线为成交额，柱为订单数</span>
           </div>
 
+          <!-- [AI-GENERATED] 图表面积、折线和数据点颜色同步新主色 -->
           <div class="chart">
             <svg :viewBox="`0 0 ${chart.w} ${chart.h}`" preserveAspectRatio="none" class="line-svg">
               <defs>

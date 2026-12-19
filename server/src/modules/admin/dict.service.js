@@ -1,3 +1,4 @@
+// [AI-GENERATED] deleteCategory 及分类删除校验由 AI 生成。
 import { query, queryOne, withTransaction } from '../../db/pool.js';
 import { AppError, CODES } from '../../utils/errors.js';
 
@@ -103,6 +104,7 @@ export async function updateCategory({ adminId, categoryId, name, sort, status, 
   return { categoryId, name: nextName, status: status || row.status };
 }
 
+// [AI-GENERATED] 分类删除与安全校验
 export async function deleteCategory({ adminId, categoryId, ip }) {
   const row = await queryOne('SELECT id, name, is_system FROM category WHERE id = ?', [categoryId]);
   if (!row) throw new AppError(404, CODES.NOT_FOUND, '分类不存在');

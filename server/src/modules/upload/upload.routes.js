@@ -1,3 +1,4 @@
+// [AI-GENERATED] 本文件由 AI 生成，负责商品图片上传、文件头校验和落盘。
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';

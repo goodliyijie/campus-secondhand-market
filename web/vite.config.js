@@ -1,3 +1,4 @@
+// [AI-GENERATED] /uploads 上传目录代理由 AI 生成。
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 

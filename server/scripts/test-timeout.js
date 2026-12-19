@@ -1,3 +1,4 @@
+// [AI-GENERATED] 审核员测试密码统一为 auditor@12345 由 AI 修改。
 /**
  * 异常与超时自测（F6）：卖家 24h 不确认自动退款、取件码 5 次锁定 30 分钟
  * 用法：node scripts/test-timeout.js

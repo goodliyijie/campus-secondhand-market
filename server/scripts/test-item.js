@@ -1,3 +1,4 @@
+// [AI-GENERATED] 商品删除回归测试、图片路径及审核员密码统一由 AI 生成/修改。
 /**
  * 商品模块自测（F2 / F3）：发布 → 审核 → 列表 → 详情 → 下架 → 重新上架
  * 用法：node scripts/test-item.js
@@ -146,6 +147,7 @@ async function main() {
   const forbid = await api(`/admin/items/${itemId}/audit`, { method: 'PATCH', token: stuToken, body: { action: 'approve' } });
   check('学生调审核接口 → 403', forbid.status === 403, JSON.stringify(forbid.body).slice(0, 120));
 
+  // [AI-GENERATED] 商品软删除接口及删除后可见性回归测试
   // 清理：驳回后由卖家软删除，同时验证删除接口和删除后的可见性
   await api(`/admin/items/${itemId}/audit`, {
     method: 'PATCH',

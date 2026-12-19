@@ -1,5 +1,6 @@
 @echo off
 chcp 936 >nul
+REM [AI-GENERATED] 本启动脚本的通用化改写由 AI 完成。
 title 楼里清 · 校园二手交易平台 一键启动
 cd /d "%~dp0"
 

@@ -1,3 +1,4 @@
+// [AI-GENERATED] 本文件中商品软删除、删除接口和 deleted_at 过滤逻辑由 AI 生成，相关代码块已标注。
 import { query, queryOne, withTransaction } from '../../db/pool.js';
 import { AppError, CODES } from '../../utils/errors.js';
 
@@ -30,6 +31,7 @@ function toItem(row, extra = {}) {
     status: row.status,
     rejectReason: row.reject_reason || null,
     offlineReason: row.offline_reason || null,
+    // [AI-GENERATED] 商品软删除状态
     deletedAt: row.deleted_at || null,
     viewCount: row.view_count,
     favoriteCount: row.favorite_count,
@@ -114,6 +116,7 @@ const EDITABLE_STATUS = ['pending', 'on_sale', 'offline', 'rejected'];
 /** 编辑：本人 + 允许的状态；改完回到 pending 重新审核 */
 export async function updateItem(userId, itemId, payload) {
   const row = await queryOne('SELECT * FROM item WHERE id = ?', [itemId]);
+  // [AI-GENERATED] 已删除商品不可编辑
   if (!row || row.deleted_at) throw new AppError(404, CODES.ITEM_NOT_FOUND, '商品不存在或已删除');
   if (row.seller_id !== userId) throw new AppError(403, CODES.ITEM_FORBIDDEN, '只能修改自己发布的商品');
   if (!EDITABLE_STATUS.includes(row.status)) {
@@ -173,6 +176,7 @@ export async function updateItem(userId, itemId, payload) {
 /** 下架 / 重新上架（文档 3.2.5：有在途订单禁止下架） */
 export async function changeStatus(userId, itemId, action) {
   const row = await queryOne('SELECT id, seller_id, status, deleted_at FROM item WHERE id = ?', [itemId]);
+  // [AI-GENERATED] 已删除商品不可上下架或重新上架
   if (!row || row.deleted_at) throw new AppError(404, CODES.ITEM_NOT_FOUND, '商品不存在或已删除');
   if (row.seller_id !== userId) throw new AppError(403, CODES.ITEM_FORBIDDEN, '只能操作自己发布的商品');
 
@@ -210,6 +214,7 @@ export async function changeStatus(userId, itemId, action) {
 }
 
 /**
+ * [AI-GENERATED] 卖家软删除商品功能。
  * 卖家删除商品：软删除，保留订单和审计引用。
  * 有在途订单（含已被预订）时禁止删除；删除后公开列表、详情、审核队列均不再展示。
  */
@@ -264,7 +269,7 @@ export async function getItemDetail(itemId, viewer = null) {
        FROM item i
        JOIN category c ON c.id = i.category_id
        JOIN user u ON u.id = i.seller_id
-      WHERE i.id = ? AND i.deleted_at IS NULL`,
+      WHERE i.id = ? AND i.deleted_at IS NULL`, // [AI-GENERATED] 详情页排除软删除商品
     [itemId]
   );
   if (!row) throw new AppError(404, CODES.ITEM_NOT_FOUND, '商品不存在或已删除');
@@ -318,6 +323,7 @@ function maskStudentNo(studentNo) {
 
 /** 列表：只返回在售，支持筛选与三种排序（文档 3.3 / 5.4） */
 export async function listItems(params, viewer = null) {
+  // [AI-GENERATED] 公开列表排除软删除商品
   const where = [`i.status = 'on_sale'`, 'i.deleted_at IS NULL'];
   const args = [];
 
@@ -424,6 +430,7 @@ export async function listItems(params, viewer = null) {
 
 /** 我发布的（含各状态） */
 export async function listMyItems(userId, { status = 'all', page = 1, pageSize = PAGE_MAX } = {}) {
+  // [AI-GENERATED] “我的发布”排除软删除商品
   const where = ['i.seller_id = ?', 'i.deleted_at IS NULL'];
   const args = [userId];
   if (status && status !== 'all') {
@@ -446,6 +453,7 @@ export async function listMyItems(userId, { status = 'all', page = 1, pageSize =
 
 /** 审核队列 / 后台商品检索：status='all' 时返回全状态（文档 3.2 R2 回避仍生效） */
 export async function listForAudit(auditorId, { status = 'pending', keyword = '', page = 1, pageSize = 20 } = {}) {
+  // [AI-GENERATED] 审核队列排除软删除商品
   const where = ['i.seller_id <> ?', 'i.deleted_at IS NULL'];
   const args = [auditorId];
 
@@ -474,7 +482,7 @@ export async function listForAudit(auditorId, { status = 'pending', keyword = ''
 
   // 自己发布的待审商品会被回避规则挡掉，单独计数供前端提示
   const [{ total: selfPending }] = await query(
-    `SELECT COUNT(*) AS total FROM item WHERE status = 'pending' AND seller_id = ? AND deleted_at IS NULL`,
+    `SELECT COUNT(*) AS total FROM item WHERE status = 'pending' AND seller_id = ? AND deleted_at IS NULL`, // [AI-GENERATED] 排除软删除商品
     [auditorId]
   );
 
@@ -492,6 +500,7 @@ export async function listForAudit(auditorId, { status = 'pending', keyword = ''
 /** 审核：通过 / 驳回（驳回必填理由） */
 export async function auditItem(auditorId, itemId, { action, reason }) {
   const row = await queryOne('SELECT id, status, seller_id, deleted_at FROM item WHERE id = ?', [itemId]);
+  // [AI-GENERATED] 已删除商品不可审核
   if (!row || row.deleted_at) throw new AppError(404, CODES.ITEM_NOT_FOUND, '商品不存在或已删除');
   if (row.seller_id === auditorId) {
     throw new AppError(403, CODES.ITEM_FORBIDDEN, '不能审核自己发布的商品');

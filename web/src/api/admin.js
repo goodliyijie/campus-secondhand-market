@@ -1,3 +1,4 @@
+// [AI-GENERATED] 分类删除 API 由 AI 生成。
 import { http } from './http.js';
 
 const unwrap = (res) => res.data;
@@ -21,6 +22,7 @@ export const ROLE_LABELS = {
 export const listDictCategories = () => http.get('/admin/dict/categories').then(unwrap);
 export const createDictCategory = (payload) => http.post('/admin/dict/categories', payload).then(unwrap);
 export const updateDictCategory = (id, payload) => http.patch(`/admin/dict/categories/${id}`, payload).then(unwrap);
+// [AI-GENERATED] 分类删除 API
 export const deleteDictCategory = (id) => http.delete(`/admin/dict/categories/${id}`).then(unwrap);
 
 export const listDictTags = (scope = '') => http.get('/admin/dict/tags', { params: { scope } }).then(unwrap);

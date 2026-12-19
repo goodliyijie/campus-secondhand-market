@@ -1,3 +1,4 @@
+<!-- [AI-GENERATED] 卖家“管理商品”入口及 isOwner 判断由 AI 生成。 -->
 <template>
   <div class="app-shell">
     <AppHeader />
@@ -98,6 +99,7 @@
                 :disabled="!item.canBook"
                 @click="onBook"
               >{{ item.canBook ? '预约交割' : item.blockReason }}</el-button>
+              <!-- [AI-GENERATED] 卖家管理商品入口 -->
               <el-button v-if="isOwner" size="large" @click="$router.push('/me/items')">管理商品</el-button>
               <el-button size="large" @click="onFavorite">收藏（F4 实现）</el-button>
             </div>
@@ -162,6 +164,7 @@ import BookingDialog from '../components/BookingDialog.vue';
 import ReportDialog from '../components/ReportDialog.vue';
 import { CONDITION_LABELS, SALE_TYPE_LABELS, getItem } from '../api/item.js';
 import { listUserReviews } from '../api/review.js';
+// [AI-GENERATED] 用于判断当前用户是否为商品卖家
 import { useAuthStore } from '../stores/auth.js';
 
 const route = useRoute();
@@ -192,6 +195,7 @@ const activeLabel = computed(() => {
   return days === 0 ? '今天活跃' : `${days} 天前活跃`;
 });
 
+// [AI-GENERATED] 卖家本人判断
 const isOwner = computed(() => !!item.value && item.value.sellerId === auth.user?.id);
 
 async function load() {

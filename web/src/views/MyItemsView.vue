@@ -1,3 +1,4 @@
+<!-- [AI-GENERATED] 本页面由 AI 生成，负责“我的发布”列表及编辑/下架/重新上架/删除入口。 -->
 <template>
   <div class="app-shell">
     <AppHeader />

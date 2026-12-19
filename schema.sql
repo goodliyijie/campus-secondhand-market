@@ -1,3 +1,4 @@
+-- [AI-GENERATED] deleted_at 字段与索引由 AI 生成。
 
 -- 「楼里清」MySQL 表结构 v1.0
 -- 第 12 周冻结 · 16 张表 · MySQL 8.0 / 5.7 兼容
@@ -177,6 +178,7 @@ CREATE TABLE `item` (
   `status`              ENUM('pending','on_sale','reserved','sold','offline','rejected') NOT NULL DEFAULT 'pending',
   `reject_reason`       VARCHAR(200)    DEFAULT NULL,
   `offline_reason`      ENUM('seller_offline','seller_inactive','pickup_timeout','reported','manual') DEFAULT NULL,
+  -- [AI-GENERATED] 商品软删除字段
   `deleted_at`          DATETIME        DEFAULT NULL         COMMENT '卖家软删除时间；非空即不再展示',
   `storage_location_id` INT UNSIGNED    DEFAULT NULL         COMMENT '寄存点位，非空表示货在点位',
   `stored_at`           DATETIME        DEFAULT NULL,
@@ -192,6 +194,7 @@ CREATE TABLE `item` (
   KEY `idx_status_cat_ctime` (`status`,`category_id`,`created_at`),
   KEY `idx_seller_status` (`seller_id`,`status`),
   KEY `idx_building_status` (`building`,`status`),
+  -- [AI-GENERATED] 我的发布软删除查询索引
   KEY `idx_seller_deleted` (`seller_id`,`deleted_at`),
   KEY `idx_storage` (`storage_location_id`),
   KEY `idx_title` (`title`(20)),

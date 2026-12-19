@@ -1,3 +1,4 @@
+// [AI-GENERATED] 演示图片目录切换到 server/uploads 由 AI 生成。
 /**
  * 演示数据：4 条已上架商品 + 本地占位图
  * 用法：node scripts/seed-demo.js
@@ -23,6 +24,7 @@ const conn = await mysql.createConnection({
 const MARK = '【演示】';
 
 // ---------- 1. 生成占位图（SVG，无需图片库） ----------
+// [AI-GENERATED] 演示图片改存到后端上传目录
 const uploadDir = path.resolve(__dirname, '..', 'uploads');
 fs.mkdirSync(uploadDir, { recursive: true });
 

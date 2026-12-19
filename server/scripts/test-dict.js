@@ -1,3 +1,4 @@
+// [AI-GENERATED] 分类删除回归测试由 AI 生成。
 /**
  * 字典维护自测（F10）：分类/标签/点位的新增、改名、停用、规则拦截、审计
  * 用法：node scripts/test-dict.js
@@ -84,6 +85,7 @@ async function main() {
   });
   check('分类停用', disable.status === 200 && disable.body.data.status === 'disabled');
 
+  // [AI-GENERATED] 分类删除接口回归测试
   const removeCat = await api(`/admin/dict/categories/${catId}`, {
     method: 'DELETE',
     token: adminToken
